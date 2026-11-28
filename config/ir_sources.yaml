@@ -1,8 +1,27 @@
 # Direkte PDF-Links zu den Geschäftsberichten. Manuell gepflegt, nicht gecrawlt.
 # Titel ohne Eintrag nutzen nur yfinance.
+# url:  direkter Download-Link (muss ein PDF liefern, nicht eine HTML-Seite)
+# file: alternativ ein manuell heruntergeladenes PDF, z. B. data/reports/CFR.SW_2026.pdf
+# fiscal_year: muss dem letzten Geschäftsjahr in yfinance entsprechen (sonst wird nur yfinance genutzt)
 # statements_lang: Sprache der Konzernrechnung im PDF (en | de | fr)
 reports:
   NESN.SW:
     fiscal_year: 2025
-    url: https://www.nestle.com/sites/default/files/2026-02/financial-statements-2025-en.pdf        # TODO: PDF-Link von der Nestlé IR-Seite eintragen
+    url: https://www.nestle.com/sites/default/files/2026-02/financial-statements-2025-en.pdf
+    statements_lang: en
+  NOVN.SW:
+    fiscal_year: 2025
+    url: https://www.novartis.com/sites/novartis_com/files/novartis-20-f-2025.pdf
+    statements_lang: en
+  UBSG.SW:
+    fiscal_year: 2025
+    url: https://secure.ubs.com/minisites/group-functions/investor-relations/annual-report/2025/digital-ar25-group/digital-ar25-group/index.html#book_0_1
+    statements_lang: en
+  ABBN.SW:
+    fiscal_year: 2025
+    url: https://search.abb.com/library/Download.aspx?DocumentID=9AKK108472A2686&LanguageCode=en&DocumentPartId=&Action=Launch
+    statements_lang: en
+  CFR.SW:
+    fiscal_year: 2026
+    file: data/reports/richemont-fy26-annual-report.pdf
     statements_lang: en

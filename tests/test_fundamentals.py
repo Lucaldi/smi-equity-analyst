@@ -52,6 +52,20 @@ def test_map_tables_to_standard_schema():
     assert r["sources"]["revenue"].startswith("S. 6")
 
 
+def test_us_gaap_section_eps_and_dollar_currency():
+    tables = [{"page": 55, "columns": ["Year ended December 31 ($ in millions, except per share data in $)", "2025", "2024"],
+               "rows": [["Total revenues", "33,220", "30,583"],
+                        ["Diluted earnings per share attributable to ABB shareholders:", "", ""],
+                        ["Income from continuing operations, net of tax", "2.66", "2.10"],
+                        ["Income from discontinued operations, net of tax", "(0.07)", "0.03"],
+                        ["Net income", "2.59", "2.13"],
+                        ["Diluted earnings per share attributable to ABB shareholders", "1,831", "1,851"]]}]
+    v = ir_reports.map_tables(tables, 2025)["values"]
+    assert v["eps_diluted"] == 2.59       # nicht die Aktienzahl 1,831 aus der letzten Zeile
+    assert v["revenue"] == 33_220e6
+    assert v["currency"] == "USD"
+
+
 def test_validate_flags_deviation_over_two_percent():
     out = ir_reports.validate({"revenue": 100.0, "cash": 107.0, "capex": None},
                               {"revenue": 101.0, "cash": 100.0, "capex": 5.0})

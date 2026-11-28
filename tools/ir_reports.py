@@ -33,38 +33,60 @@ STATEMENT_TITLES = (
     "consolidated income statement", "consolidated statement of income",
     "consolidated statement of profit or loss", "consolidated balance sheet",
     "consolidated statement of financial position", "consolidated cash flow statement",
-    "consolidated statement of cash flows",
+    "consolidated statement of cash flows", "consolidated statements of cash flows",
+    "consolidated statements of income", "consolidated statements of financial position",
     "konzernerfolgsrechnung", "konsolidierte erfolgsrechnung", "konzernbilanz",
     "konsolidierte bilanz", "konzerngeldflussrechnung", "konsolidierte geldflussrechnung",
 )
-UNIT_HINT = re.compile(r"in (millions|thousands|billions|mio\.?|millionen|tausend|mrd\.?)\b", re.IGNORECASE)
+UNIT_WORDS = r"(millions|thousands|billions|mio\.?|millionen|tausend|mrd\.?)"
+UNIT_HINT = re.compile(rf"\b{UNIT_WORDS}\b", re.IGNORECASE)
+# Echte Seiten der Konzernrechnung: Titel, kurz danach die Einheit («… In millions of CHF»,
+# «($ in millions)», «(USD millions)»). Inhaltsverzeichnis und Fliesstext erfüllen das nicht.
+# Ausgeschlossen: «the/Company's … balance sheet» (Fliesstext) und «condensed …» (Kurzfassungen).
+STATEMENT_HEAD = re.compile(
+    r"(?<!the )(?<!company's )(?<!company’s )(?<!condensed )(" + "|".join(map(re.escape, STATEMENT_TITLES))
+    + rf")[^.]{{0,120}}?\b{UNIT_WORDS}\b", re.IGNORECASE)
 UNIT_FACTOR = {"millions": 1e6, "mio": 1e6, "mio.": 1e6, "millionen": 1e6,
                "thousands": 1e3, "tausend": 1e3, "billions": 1e9, "mrd": 1e9, "mrd.": 1e9}
-TITLE_WINDOW = 400   # Zeichen ab Seitenanfang, in denen der Titel stehen muss
+TITLE_WINDOW = 500   # Zeichen ab Seitenanfang, in denen Titel und Einheit stehen müssen
+TITLE_START_MAX = 100   # der Titel selbst beginnt spätestens hier (nach Kopfzeile und Seitenzahl)
 MAX_PAGES = 8
 
 # Standardschema: Schlüssel → (Regex auf die Zeilenbeschriftung, Modus, skaliert mit Einheit)
 #   first = erste Zeile mit Zahl, sum = Summe aller passenden Zeilen, abs = Betrag der ersten Zeile
+#   Beschriftungen nach IFRS (Nestlé, Novartis) und US-GAAP (ABB), DE/EN
 MAPPING: dict[str, tuple[str, str, bool]] = {
-    "revenue": (r"^(sales|net sales|revenues?|total revenues?|net revenues?|umsatz|nettoumsatz|umsatzerlöse)$", "first", True),
-    "operating_profit": (r"^(operating profit|operating income|ebit|betriebsergebnis|operatives ergebnis)$", "first", True),
+    "revenue": (r"^(sales|net sales|revenues?|total revenues?|net revenues?|net sales from continuing operations|"
+                r"net sales to third parties|umsatz|nettoumsatz|umsatzerlöse)$", "first", True),
+    "operating_profit": (r"^(operating profit|operating income|operating income from continuing operations|"
+                         r"income from operations|ebit|betriebsergebnis|operatives ergebnis)$", "first", True),
     "net_income": (r"attributable to (the )?(shareholders|owners|equity holders) of the parent|"
+                   r"^net income attributable to (?!non-?controlling)|^shareholders of [\w .]+ (ag|sa|ltd)$|"
                    r"den aktionären der .* zurechenbar", "first", True),
-    "eps_diluted": (r"^diluted earnings per share|^verwässertes ergebnis je aktie", "first", False),
+    "eps_diluted": (r"^(total )?diluted earnings per share|^verwässertes ergebnis je aktie", "first", False),
     "total_assets": (r"^(total assets|total aktiven|bilanzsumme)$", "first", True),
     "total_liabilities": (r"^(total liabilities|total fremdkapital|total verbindlichkeiten)$", "first", True),
     "total_equity": (r"^(total )?equity attributable to (the )?(shareholders|owners|equity holders) of the parent|"
+                     r"^equity attributable to [\w .]+ shareholders$|^total (?!stockholders)\w+ stockholders['’] equity$|"
                      r"^den aktionären .* zurechenbares eigenkapital", "first", True),
-    "cash": (r"^(cash and cash equivalents|flüssige mittel|zahlungsmittel und zahlungsmitteläquivalente)$", "first", True),
-    "total_debt": (r"^(financial debt|finanzverbindlichkeiten|borrowings)$", "sum", True),
+    "cash": (r"^(cash and cash equivalents|cash and equivalents|flüssige mittel|"
+             r"zahlungsmittel und zahlungsmitteläquivalente)$", "first", True),
+    "total_debt": (r"^(financial debts?|financial debts? and derivative financial instruments|"
+                   r"short-term debt and current maturities of long-term debt|long-term debt|"
+                   r"finanzverbindlichkeiten|borrowings)$", "sum", True),
     "operating_cash_flow": (r"^(operating cash flow|net cash (from|provided by|generated from) operating activities|"
+                            r"(total )?net cash flows? from operating activities|"
                             r"cash flow from operating activities|geldfluss aus betrieblicher tätigkeit)$", "first", True),
-    "capex": (r"^(capital expenditure|purchase of property, plant and equipment|"
+    "capex": (r"^(capital expenditure|purchases? of property, plant and equipment( and intangible assets)?|"
               r"investitionen in sachanlagen)$", "abs", True),
     "depreciation_amortization": (r"^depreciation and amorti[sz]ation$|^abschreibungen", "abs", True),
-    "dividends_paid": (r"^dividends? paid to (the )?shareholders of the parent|^dividends? paid$|"
+    "dividends_paid": (r"^dividends? paid to (the )?shareholders|^dividends? paid$|"
                        r"^dividendenzahlungen?", "abs", True),
 }
+# Abschnittstitel ohne eigenen Wert (US-GAAP: «Diluted earnings per share attributable to …:»);
+# der Wert steht in der folgenden Zeile «Net income» bzw. «Total …»
+SECTION_VALUE = re.compile(r"^(net income|total)\b", re.IGNORECASE)
+SECTION_KEYS = {"eps_diluted"}
 
 
 # ---------- Konfiguration und Download ----------
@@ -99,17 +121,15 @@ def download_report(ticker: str, url: str, fiscal_year: int) -> Path:
 # ---------- Seiten finden und parsen ----------
 
 def find_statement_pages(pdf_path: Path) -> list[int]:
-    """Seiten (1-basiert), die mit einem Titel der Konzernrechnung beginnen und eine Einheit nennen."""
+    """Seiten (1-basiert), die oben einen Titel der Konzernrechnung und direkt danach die Einheit nennen."""
     import pypdfium2 as pdfium
 
     pdf = pdfium.PdfDocument(str(pdf_path))
     pages = []
     for i in range(len(pdf)):
-        text = pdf[i].get_textpage().get_text_range()
-        head = " ".join(text[:TITLE_WINDOW].lower().split())
-        if any(t in head for t in STATEMENT_TITLES) and UNIT_HINT.search(text):
-            if "comprehensive income" in head or "changes in equity" in head or "eigenkapitalnachweis" in head:
-                continue
+        head = " ".join(pdf[i].get_textpage().get_text_range().split())[:TITLE_WINDOW]
+        m = STATEMENT_HEAD.search(head)
+        if m and m.start() <= TITLE_START_MAX:   # Titel ganz oben, nicht mitten im Fliesstext
             pages.append(i + 1)
     return pages[:MAX_PAGES]
 
@@ -135,13 +155,30 @@ def parse_pages(pdf_path: Path, pages: list[int]) -> list[dict]:
     return tables
 
 
+def _local_pdf(source: dict) -> Path | None:
+    """Manuell heruntergeladenes PDF (Eintrag `file:` statt `url:`), z. B. wenn die IR-Seite keinen Direktlink bietet."""
+    if not source.get("file"):
+        return None
+    path = Path(source["file"])
+    if not path.exists():
+        raise FileNotFoundError(f"{path} fehlt: PDF manuell herunterladen und dort ablegen")
+    return path
+
+
+def has_report(source: dict | None) -> bool:
+    """True, wenn ein Eintrag eine URL oder eine lokale Datei nennt (ob es ein PDF ist, prüft der Download)."""
+    if not source:
+        return False
+    return bool(source.get("file")) or str(source.get("url") or "").startswith("http")
+
+
 def load_tables(ticker: str, source: dict) -> tuple[list[dict], Path]:
     """Docling-Tabellen aus dem Cache oder neu geparst (und dann gecacht)."""
     fy = int(source["fiscal_year"])
     cache = _cache_dir() / f"{ticker}_{fy}.json"
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))["tables"], cache
-    pdf = download_report(ticker, source["url"], fy)
+    pdf = _local_pdf(source) or download_report(ticker, source["url"], fy)
     pages = find_statement_pages(pdf)
     if not pages:
         raise ValueError(f"Keine Seiten der Konzernrechnung in {pdf} gefunden")
@@ -178,6 +215,14 @@ def _year_column(columns: list[str], year: int) -> int | None:
     return None
 
 
+def _currency(columns: list[str]) -> str | None:
+    head = " ".join(columns)
+    m = re.search(r"\b(CHF|USD|EUR)\b", head)
+    if m:
+        return m.group(1)
+    return "USD" if "$" in head else None
+
+
 def _unit_factor(columns: list[str]) -> float:
     m = UNIT_HINT.search(" ".join(columns))
     return UNIT_FACTOR.get(m.group(1).lower(), 1e6) if m else 1e6
@@ -198,12 +243,18 @@ def map_tables(tables: list[dict], fiscal_year: int) -> dict:
             if col is None:
                 continue
             factor = _unit_factor(cols) if scaled else 1.0
-            currency = currency or (m.group(1) if (m := re.search(r"\b(CHF|USD|EUR)\b", " ".join(cols))) else None)
-            for row in table["rows"]:
+            currency = currency or _currency(cols)
+            rows = table["rows"]
+            for j, row in enumerate(rows):
                 label = " ".join(row[0].split())
                 if not regex.search(label):
                     continue
                 number = parse_number(row[col]) if col < len(row) else None
+                if number is None and key in SECTION_KEYS:   # Abschnittstitel → Wert in Folgezeile
+                    for nxt in rows[j + 1:j + 5]:
+                        if SECTION_VALUE.search(nxt[0].strip()) and col < len(nxt):
+                            number = parse_number(nxt[col])
+                            break
                 if number is None:
                     continue
                 if key == "revenue" and col_prev is not None and values["revenue_prev"] is None:
@@ -234,7 +285,7 @@ def fetch_report_kennzahlen(ticker: str) -> dict | None:
     Rückgabe: {"values": {...Standardschema...}, "sources": {key: Fundstelle}, "cache": Pfad}
     """
     source = load_sources().get(ticker)
-    if not source or not str(source.get("url", "")).lower().split("?")[0].endswith(".pdf"):
+    if not has_report(source):
         return None
     tables, cache = load_tables(ticker, source)
     result = map_tables(tables, int(source["fiscal_year"]))
