@@ -1,0 +1,53 @@
+ticker,fiscal_year,metric,report,yfinance,deviation,ok,source
+NESN.SW,2025,revenue,89490000000.0,89885000000.0,0.00439,True,S. 6: Sales
+NESN.SW,2025,operating_profit,12277000000.0,12277000000.0,0.0,True,S. 6: Operating profit
+NESN.SW,2025,net_income,9033000000.0,9033000000.0,0.0,True,S. 6: of which attributable to shareholders of the parent (Net profit)
+NESN.SW,2025,eps_diluted,3.51,3.51,0.0,True,S. 6: Earnings per share (in CHF)
+NESN.SW,2025,total_assets,127151000000.0,127151000000.0,0.0,True,S. 8: Total assets
+NESN.SW,2025,total_liabilities,94093000000.0,94093000000.0,0.0,True,S. 9: Total liabilities
+NESN.SW,2025,total_equity,32810000000.0,32810000000.0,0.0,True,S. 9: Total equity attributable to shareholders of the parent
+NESN.SW,2025,cash,4579000000.0,4279000000.0,0.07011,False,S. 8: Cash and cash equivalents
+NESN.SW,2025,total_debt,57852000000.0,57852000000.0,0.0,True,S. 9
+NESN.SW,2025,operating_cash_flow,15904000000.0,15904000000.0,0.0,True,S. 10: Operating cash flow
+NESN.SW,2025,capex,4527000000.0,4911000000.0,0.07819,False,S. 10: Capital expenditure
+NESN.SW,2025,depreciation_amortization,3633000000.0,3633000000.0,0.0,True,S. 10: Depreciation and amortization
+NESN.SW,2025,dividends_paid,7849000000.0,7849000000.0,0.0,True,S. 10: Dividend paid to shareholders of the parent
+NOVN.SW,2025,revenue,54532000000.0,56674000000.0,0.0378,False,S. 172: Net sales from continuing operations
+NOVN.SW,2025,operating_profit,17644000000.0,17644000000.0,0.0,True,S. 172: Operating income from continuing operations
+NOVN.SW,2025,net_income,13984000000.0,13984000000.0,0.0,True,S. 172: Shareholders of Novartis AG
+NOVN.SW,2025,eps_diluted,7.15,7.15,0.0,True,S. 172: Diluted earnings per share (USD) from continuing operations
+NOVN.SW,2025,total_assets,110949000000.0,110949000000.0,0.0,True,S. 174: Total assets
+NOVN.SW,2025,total_liabilities,64400000000.0,64400000000.0,0.0,True,S. 174: Total liabilities
+NOVN.SW,2025,total_equity,46130000000.0,46130000000.0,0.0,True,S. 174: Equity attributable to Novartis AG shareholders
+NOVN.SW,2025,cash,11435000000.0,11435000000.0,0.0,True,S. 174: Cash and cash equivalents
+NOVN.SW,2025,total_debt,33537000000.0,35376000000.0,0.05198,False,S. 174
+NOVN.SW,2025,operating_cash_flow,19144000000.0,19144000000.0,0.0,True,S. 176: Total net cash flows from operating activities
+NOVN.SW,2025,capex,1548000000.0,3900000000.0,0.60308,False,"S. 176: Purchases of property, plant and equipment"
+NOVN.SW,2025,depreciation_amortization,,5325000000.0,,,
+NOVN.SW,2025,dividends_paid,7818000000.0,7818000000.0,0.0,True,S. 176: Dividends paid to shareholders of Novartis AG
+ABBN.SW,2025,revenue,33220000000.0,33220000000.0,0.0,True,S. 55: Total revenues
+ABBN.SW,2025,operating_profit,6047000000.0,6047000000.0,0.0,True,S. 55: Income from operations
+ABBN.SW,2025,net_income,4734000000.0,4734000000.0,0.0,True,S. 55: Net income attributable to ABB
+ABBN.SW,2025,eps_diluted,2.59,2.59,0.0,True,S. 55: Diluted earnings per share attributable to ABB shareholders:
+ABBN.SW,2025,total_assets,44885000000.0,44885000000.0,0.0,True,S. 57: Total assets
+ABBN.SW,2025,total_liabilities,,28239000000.0,,,
+ABBN.SW,2025,total_equity,16087000000.0,16087000000.0,0.0,True,S. 57: Total ABB stockholders' equity
+ABBN.SW,2025,cash,4640000000.0,4640000000.0,0.0,True,S. 57: Cash and equivalents
+ABBN.SW,2025,total_debt,8304000000.0,9090000000.0,0.08647,False,S. 57
+ABBN.SW,2025,operating_cash_flow,5469000000.0,5469000000.0,0.0,True,S. 58: Net cash provided by operating activities
+ABBN.SW,2025,capex,1001000000.0,1001000000.0,0.0,True,"S. 58: Purchases of property, plant and equipment and intangible assets"
+ABBN.SW,2025,depreciation_amortization,813000000.0,813000000.0,0.0,True,S. 58: Depreciation and amortization
+ABBN.SW,2025,dividends_paid,1907000000.0,1907000000.0,0.0,True,S. 58: Dividends paid
+CFR.SW,2026,revenue,22420000000.0,22420000000.0,0.0,True,S. 85: Revenue
+CFR.SW,2026,operating_profit,4492000000.0,4492000000.0,0.0,True,S. 85: Operating profit
+CFR.SW,2026,net_income,3484000000.0,3484000000.0,0.0,True,S. 85: Owners of the parent company
+CFR.SW,2026,eps_diluted,5.909,5.909,0.0,True,S. 85: Earnings per ʻAʼ share/10 ʻBʼ shares attributable to owners of the parent company during the year (expressed in € per share) From profit for the year
+CFR.SW,2026,total_assets,42623000000.0,42623000000.0,0.0,True,S. 84: Total assets
+CFR.SW,2026,total_liabilities,18481000000.0,18481000000.0,0.0,True,S. 84: Total liabilities
+CFR.SW,2026,total_equity,24076000000.0,24076000000.0,0.0,True,S. 84: Equity attributable to owners of the parent company
+CFR.SW,2026,cash,8522000000.0,8522000000.0,0.0,True,S. 84: Cash at bank and on hand
+CFR.SW,2026,total_debt,4490000000.0,13515000000.0,0.66778,False,S. 84
+CFR.SW,2026,operating_cash_flow,4880000000.0,4880000000.0,0.0,True,S. 88: Net cash generated from operating activities
+CFR.SW,2026,capex,962000000.0,1080000000.0,0.10926,False,"S. 88: Acquisition of property, plant and equipment"
+CFR.SW,2026,depreciation_amortization,,1609000000.0,,,
+CFR.SW,2026,dividends_paid,1888000000.0,1888000000.0,0.0,True,S. 88: Dividends paid to owners of the parent entity

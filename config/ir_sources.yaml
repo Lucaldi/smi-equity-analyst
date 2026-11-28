@@ -2,6 +2,7 @@
 # Titel ohne Eintrag nutzen nur yfinance.
 # url:  direkter Download-Link (muss ein PDF liefern, nicht eine HTML-Seite)
 # file: alternativ ein manuell heruntergeladenes PDF, z. B. data/reports/CFR.SW_2026.pdf
+# pages: optional, Seitenzahlen der Konzernrechnung von Hand (wenn die automatische Suche scheitert)
 # fiscal_year: muss dem letzten Geschäftsjahr in yfinance entsprechen (sonst wird nur yfinance genutzt)
 # statements_lang: Sprache der Konzernrechnung im PDF (en | de | fr)
 reports:
@@ -24,4 +25,5 @@ reports:
   CFR.SW:
     fiscal_year: 2026
     file: data/reports/richemont-fy26-annual-report.pdf
+    pages: [84, 85, 88, 89]   # PDF aus Doppelseiten: Seiten der Konzernrechnung von Hand angegeben
     statements_lang: en

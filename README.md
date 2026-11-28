@@ -61,7 +61,8 @@ Danach die Werte in `.env` eintragen. Die Datei wird nie committet.
 ### Titel und Geschäftsberichte (`config/`)
 
 - `config/smi_tickers.yaml`: Liste der SMI-Titel (Ticker → Firmenname).
-- `config/ir_sources.yaml`: direkter Link zum Geschäftsbericht-PDF pro Titel. Ein neuer Titel
+- `config/ir_sources.yaml`: direkter Link zum Geschäftsbericht-PDF pro Titel (`url:`) oder ein
+  manuell heruntergeladenes PDF (`file:`); bei schwierigen PDFs Seitenzahlen von Hand (`pages:`). Ein neuer Titel
   bekommt hier einen Eintrag mit der PDF-URL; ohne Eintrag wird nur `yfinance` genutzt.
   IR-Seiten werden nicht automatisch durchsucht.
 
@@ -85,7 +86,8 @@ Zum Neuberechnen den betreffenden Eintrag in `data/cache/` löschen.
 ## Evaluation
 
 ```bash
-python -m eval.run_eval                    # Single-Agent vs. Multi-Agent (H1, H3–H5)
+python -m eval.run_eval                    # Single-Agent vs. Multi-Agent (H3–H5, Qualität)
+python -m eval.h1_extraction               # Geschäftsberichte vs. yfinance (H1, ohne LLM)
 python -m nlp.compare_sentiment            # Sentiment: FinBERT vs. OpenAI (H2)
 pytest                                     # Tests
 ```

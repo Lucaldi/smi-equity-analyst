@@ -39,8 +39,7 @@ STATEMENT_TITLES = (
     "konsolidierte bilanz", "konzerngeldflussrechnung", "konsolidierte geldflussrechnung",
 )
 UNIT_WORDS = r"(millions|thousands|billions|mio\.?|millionen|tausend|mrd\.?)"
-UNIT_HINT = re.compile(rf"\b{UNIT_WORDS}\b", re.IGNORECASE)
-# Echte Seiten der Konzernrechnung: Titel, kurz danach die Einheit («… In millions of CHF»,
+UNIT_HINT = re.compile(rf"\b{UNIT_WORDS}\b", re.IGNORECASE)# Echte Seiten der Konzernrechnung: Titel, kurz danach die Einheit («… In millions of CHF»,
 # «($ in millions)», «(USD millions)»). Inhaltsverzeichnis und Fliesstext erfüllen das nicht.
 # Ausgeschlossen: «the/Company's … balance sheet» (Fliesstext) und «condensed …» (Kurzfassungen).
 STATEMENT_HEAD = re.compile(
@@ -62,14 +61,16 @@ MAPPING: dict[str, tuple[str, str, bool]] = {
                          r"income from operations|ebit|betriebsergebnis|operatives ergebnis)$", "first", True),
     "net_income": (r"attributable to (the )?(shareholders|owners|equity holders) of the parent|"
                    r"^net income attributable to (?!non-?controlling)|^shareholders of [\w .]+ (ag|sa|ltd)$|"
+                   r"^owners of the parent( company| entity)?$|"
                    r"den aktionären der .* zurechenbar", "first", True),
-    "eps_diluted": (r"^(total )?diluted earnings per share|^verwässertes ergebnis je aktie", "first", False),
+    "eps_diluted": (r"^(total )?diluted earnings per share|^earnings per .*share|^verwässertes ergebnis je aktie",
+                    "first", False),
     "total_assets": (r"^(total assets|total aktiven|bilanzsumme)$", "first", True),
     "total_liabilities": (r"^(total liabilities|total fremdkapital|total verbindlichkeiten)$", "first", True),
     "total_equity": (r"^(total )?equity attributable to (the )?(shareholders|owners|equity holders) of the parent|"
                      r"^equity attributable to [\w .]+ shareholders$|^total (?!stockholders)\w+ stockholders['’] equity$|"
                      r"^den aktionären .* zurechenbares eigenkapital", "first", True),
-    "cash": (r"^(cash and cash equivalents|cash and equivalents|flüssige mittel|"
+    "cash": (r"^(cash and cash equivalents|cash and equivalents|cash at bank and on hand|flüssige mittel|"
              r"zahlungsmittel und zahlungsmitteläquivalente)$", "first", True),
     "total_debt": (r"^(financial debts?|financial debts? and derivative financial instruments|"
                    r"short-term debt and current maturities of long-term debt|long-term debt|"
@@ -77,16 +78,21 @@ MAPPING: dict[str, tuple[str, str, bool]] = {
     "operating_cash_flow": (r"^(operating cash flow|net cash (from|provided by|generated from) operating activities|"
                             r"(total )?net cash flows? from operating activities|"
                             r"cash flow from operating activities|geldfluss aus betrieblicher tätigkeit)$", "first", True),
-    "capex": (r"^(capital expenditure|purchases? of property, plant and equipment( and intangible assets)?|"
+    "capex": (r"^(capital expenditure|(purchases?|acquisition) of property, plant and equipment( and intangible assets)?|"
               r"investitionen in sachanlagen)$", "abs", True),
     "depreciation_amortization": (r"^depreciation and amorti[sz]ation$|^abschreibungen", "abs", True),
-    "dividends_paid": (r"^dividends? paid to (the )?shareholders|^dividends? paid$|"
+    "dividends_paid": (r"^dividends? paid to (the )?(shareholders|owners)|^dividends? paid$|"
                        r"^dividendenzahlungen?", "abs", True),
 }
-# Abschnittstitel ohne eigenen Wert (US-GAAP: «Diluted earnings per share attributable to …:»);
-# der Wert steht in der folgenden Zeile «Net income» bzw. «Total …»
-SECTION_VALUE = re.compile(r"^(net income|total)\b", re.IGNORECASE)
-SECTION_KEYS = {"eps_diluted"}
+# Abschnittstitel ohne eigenen Wert: Der Wert steht in einer der folgenden Zeilen, z. B.
+#   US-GAAP (ABB): «Diluted earnings per share attributable to …:» → Zeile «Net income»
+#   Richemont: «Earnings per 'A' share …» → Zeile «Diluted»; «Equity attributable to owners …» →
+#   Summenzeile ohne Beschriftung nach den Eigenkapitalposten
+SECTION_VALUE: dict[str, re.Pattern] = {
+    "eps_diluted": re.compile(r"^(net income|total|diluted)\b", re.IGNORECASE),
+    "total_equity": re.compile(r"^$"),
+}
+SECTION_LOOKAHEAD = 8
 
 
 # ---------- Konfiguration und Download ----------
@@ -179,7 +185,9 @@ def load_tables(ticker: str, source: dict) -> tuple[list[dict], Path]:
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))["tables"], cache
     pdf = _local_pdf(source) or download_report(ticker, source["url"], fy)
-    pages = find_statement_pages(pdf)
+    # `pages:` in ir_sources.yaml überschreibt die Suche (z. B. PDFs aus Doppelseiten, deren Textebene
+    # beide Hälften enthält, sodass der Titel nicht oben auf der richtigen Seite steht)
+    pages = [int(p) for p in source["pages"]] if source.get("pages") else find_statement_pages(pdf)
     if not pages:
         raise ValueError(f"Keine Seiten der Konzernrechnung in {pdf} gefunden")
     tables = parse_pages(pdf, pages)
@@ -217,13 +225,16 @@ def _year_column(columns: list[str], year: int) -> int | None:
 
 def _currency(columns: list[str]) -> str | None:
     head = " ".join(columns)
-    m = re.search(r"\b(CHF|USD|EUR)\b", head)
+    m = re.search(r"\b(CHF|USD|EUR)", head)
     if m:
         return m.group(1)
+    if "€" in head:
+        return "EUR"
     return "USD" if "$" in head else None
 
 
 def _unit_factor(columns: list[str]) -> float:
+    """Faktor aus der Einheitenangabe; ohne Angabe (z. B. «€m», «CHFm») Millionen."""
     m = UNIT_HINT.search(" ".join(columns))
     return UNIT_FACTOR.get(m.group(1).lower(), 1e6) if m else 1e6
 
@@ -250,11 +261,12 @@ def map_tables(tables: list[dict], fiscal_year: int) -> dict:
                 if not regex.search(label):
                     continue
                 number = parse_number(row[col]) if col < len(row) else None
-                if number is None and key in SECTION_KEYS:   # Abschnittstitel → Wert in Folgezeile
-                    for nxt in rows[j + 1:j + 5]:
-                        if SECTION_VALUE.search(nxt[0].strip()) and col < len(nxt):
+                if number is None and key in SECTION_VALUE:   # Abschnittstitel → Wert in Folgezeile
+                    for nxt in rows[j + 1:j + 1 + SECTION_LOOKAHEAD]:
+                        if SECTION_VALUE[key].search(nxt[0].strip()) and col < len(nxt):
                             number = parse_number(nxt[col])
-                            break
+                            if number is not None:
+                                break
                 if number is None:
                     continue
                 if key == "revenue" and col_prev is not None and values["revenue_prev"] is None:

@@ -99,3 +99,24 @@ Ein Eintrag pro Schritt. Grundlage für die Kapitel «Lösungsansatz» und «Ref
   - Alle 30 Memos lauten «Halten», auch Novartis mit Gesamtscore 8.3: Das LLM deutet neutrale
     News (Score 0.0) als Unsicherheit und stuft trotz Regel im Prompt herunter. Die hohe
     Konsistenz ist deshalb teilweise Zurückhaltung des Modells, nicht Trennschärfe.
+
+## Schritt 6 – Weitere Geschäftsberichte für H1 (28.11.2026)
+- **Ziel:** H1 auf mehr als einen Titel stützen
+- **Entscheid:**
+  - Novartis (Form 20-F, IFRS), ABB (Financial Report, US-GAAP), Richemont (Geschäftsjahr per
+    31.03.2026, EUR) ergänzt. UBS: Link führt auf eine HTML-Seite, kein PDF → nur yfinance.
+  - Seitensuche: Titel ganz oben (≤ 100 Zeichen) und direkt danach die Einheit; schliesst
+    Inhaltsverzeichnis, Fliesstext («the Company's Consolidated Balance Sheets») und
+    Kurzfassungen («condensed») aus.
+  - Richemont-PDF besteht aus Doppelseiten (Textebene enthält beide Hälften) → Seiten in
+    `ir_sources.yaml` von Hand (`pages:`), PDF manuell heruntergeladen (`file:`).
+  - Mapping um IFRS-/US-GAAP-Beschriftungen und Abschnittszeilen ohne eigenen Wert erweitert
+    (EPS bei ABB/Richemont, Eigenkapital-Summenzeile bei Richemont).
+  - Eigenes Skript `eval/h1_extraction.py` (ohne LLM).
+- **Ergebnis:** 41/49 Kennzahlen ≤ 2 % (84 %) → H1-Ziel (90 %) verfehlt. Alle 8 Abweichungen
+  sind Definitionsunterschiede zwischen Geschäftsbericht und yfinance: Finanzschulden ohne vs.
+  mit Leasing (Novartis, ABB, Richemont), Capex nur Sachanlagen vs. inkl. immaterieller Anlagen
+  (Nestlé, Novartis, Richemont), Net Sales vs. Total Revenues (Novartis), flüssige Mittel mit vs.
+  ohne gesperrte Mittel (Nestlé). Keine Parse-Fehler gefunden.
+- **Probleme:** Definitionen bewusst nicht an yfinance angepasst, um das Ziel nicht künstlich
+  zu erreichen; das 2-%-Kriterium misst damit teilweise Definitionsunterschiede.
