@@ -1,7 +1,7 @@
 # SMI Equity Analyst – Multi-Agenten-System zur Unternehmensanalyse
 
 Projektbericht · CAS Agentic AI & Deep Learning (FHNW) · Luca Lüdi
-Repository: `smi-equity-analyst` · Video: [Link einfügen]
+Repository: `smi-equity-analyst` · Video: https://teams.microsoft.com/l/meetingrecap?driveId=b%21K2Ju7Xo5K0mtKQJrU90ENHCtPBhQLlNCi0FaAfUgDGknEPDfGZIwQbSV9KMBRgdI&driveItemId=01UMSATEF7EXU6FHYDDZB27LFAQXEF5BYG&sitePath=https%3A%2F%2Ffhnw365-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fluca_luedi_students_fhnw_ch%2FIQC_JeninwMeQ6-soIXIXocGAbZoxQy3jRmR5Cu6_5etnkM&fileUrl=https%3A%2F%2Ffhnw365-my.sharepoint.com%2Fpersonal%2Fluca_luedi_students_fhnw_ch%2FDocuments%2FAufnahmen%2FBesprechung+mit+Luca+L%C3%BCdi+%28s%29-20261129_214550-Besprechungsaufzeichnung.mp4%3Fweb%3D1&threadId=19%3Ameeting_NDc0NjA3MWUtMTk2YS00YTI5LWJmNWQtMTYyOWM3YTM4MTk2%40thread.v2&organizerId=f1cb478e-647e-4f00-b94c-6cba0fbace1e&tenantId=9d1a5fc8-321e-4101-ae63-530730711ac2&callId=1d2b7f93-b402-4ec5-9e0c-985cf763b81b&threadType=Meeting&meetingType=MeetNow&subType=RecapSharingLink_RecapCore&recapType=RecordingAndTranscript
 
 ## 1. Einsatz von GenAI
 
@@ -212,6 +212,7 @@ Generalisierbarkeit und Limitationen
 - Ein Generator-Modell (gpt-4o-mini); andere Modelle können sich anders verhalten
 - Scores und Rating-Schwellen sind gesetzt, nicht empirisch kalibriert
 - Keine Aussage über Anlageerfolg
+- Die Qualität der News hängt stark von yfinance ab: Reuters und WSJ kommen fast nur über diese Quelle. Fällt yfinance aus (wie bei der Aufnahme des Videos), liefert Tavily vor allem Fachpresse und Investing.com. Investing.com ist in der Whitelist, ist aber eher ein Aggregator als ein Qualitätsmedium (19 % des Testsets).
 
 Ausblick: Variante A' (Single-Agent mit Faktentabelle), um den Effekt der Agentenaufteilung zu isolieren; Evaluation auf weiteren SMI-Titeln, die nicht zur Entwicklung der Rating-Regel dienten; Ground Truth für H1 von Hand erfassen; grösseres, unabhängig von zwei Personen gelabeltes Testset mit deutschen und französischen Headlines; Gewichtung der Headlines nach Quelle und Aktualität; Backtest der Ratings; Halbjahresberichte.
 
@@ -244,7 +245,7 @@ Praxisbezug. Die wichtigsten Erkenntnisse sind übertragbar, auch auf meine Arbe
 - Installation und Anwendung: `README.md`
 - Analyse mit sichtbaren Agentenschritten: `python main.py --ticker NESN.SW --trace`
 - Evaluation: `python -m eval.run_eval`, `python -m eval.h1_extraction`, `python -m nlp.compare_sentiment`
-- Video: [Link einfügen] – zeigt einen Lauf mit Trace und das resultierende Memo
+- Video: https://teams.microsoft.com/l/meetingrecap?driveId=b%21K2Ju7Xo5K0mtKQJrU90ENHCtPBhQLlNCi0FaAfUgDGknEPDfGZIwQbSV9KMBRgdI&driveItemId=01UMSATEF7EXU6FHYDDZB27LFAQXEF5BYG&sitePath=https%3A%2F%2Ffhnw365-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fluca_luedi_students_fhnw_ch%2FIQC_JeninwMeQ6-soIXIXocGAbZoxQy3jRmR5Cu6_5etnkM&fileUrl=https%3A%2F%2Ffhnw365-my.sharepoint.com%2Fpersonal%2Fluca_luedi_students_fhnw_ch%2FDocuments%2FAufnahmen%2FBesprechung+mit+Luca+L%C3%BCdi+%28s%29-20261129_214550-Besprechungsaufzeichnung.mp4%3Fweb%3D1&threadId=19%3Ameeting_NDc0NjA3MWUtMTk2YS00YTI5LWJmNWQtMTYyOWM3YTM4MTk2%40thread.v2&organizerId=f1cb478e-647e-4f00-b94c-6cba0fbace1e&tenantId=9d1a5fc8-321e-4101-ae63-530730711ac2&callId=1d2b7f93-b402-4ec5-9e0c-985cf763b81b&threadType=Meeting&meetingType=MeetNow&subType=RecapSharingLink_RecapCore&recapType=RecordingAndTranscript – zeigt einen Lauf mit Trace und das resultierende Memo
 - Benötigt: `OPENAI_API_KEY` (optional `TAVILY_API_KEY`); Geschäftsberichte werden über die Links in `config/ir_sources.yaml` geladen, Richemont manuell (siehe README)
 
 ## Literatur
