@@ -1,24 +1,25 @@
 # Investment Memo: UBS (UBSG.SW)
 
 **Rating:** Halten · **Überzeugung:** mittel
+*Rating regelbasiert: Gesamtscore ≥ 6.5 Kaufen, ≤ 4.0 Verkaufen; Sentiment ≥ ±0.4 verschiebt um eine Stufe.*
 
-UBS zeigt eine moderate Gesamtbewertung mit einem Gesamtscore von 4.4, was auf eine Halteempfehlung hindeutet. Die Fundamentaldaten weisen auf solide Profitabilität und Wachstum hin, jedoch belastet eine hohe Verschuldung die Bilanz. Die Nachrichtenlage ist gemischt, was die Unsicherheit erhöht.
+Rating: Halten. Die solide Profitabilität und das positive Umsatzwachstum werden durch eine besorgniserregende Bilanz belastet.
 
 ## Fundamentaldaten
-Die Nettomarge von 16.4 % und das Umsatzwachstum von 4.3 % sind positive Indikatoren für die Geschäftsentwicklung. Allerdings ist die Eigenkapitalquote mit 5.6 % sehr niedrig, was auf eine hohe Verschuldung hinweist.
+Die Nettomarge beträgt 16.4 %, was auf eine solide Profitabilität hinweist. Das Umsatzwachstum von 4.3 % zeigt eine positive Entwicklung. Die Eigenkapitalquote von 5.6 % ist niedrig, was auf eine hohe Verschuldung hinweist. Das Kurs-Gewinn-Verhältnis (KGV) liegt bei 19.3 x, was eine moderate Bewertung darstellt.
 
 Scores: Profitabilität 3.4, Wachstum 6.2, Bilanz 0.0, Bewertung 8.1, Gesamt 4.4
 
 ## News
-Die Nachrichtenlage zeigt einen positiven Sentiment-Score von 0.222, jedoch gibt es auch Bedenken bezüglich Kapitalregeln und Abgängen im Management. Diese gemischte Nachrichtenlage könnte die Marktstimmung beeinflussen.
+Die Nachrichtenlage zeigt eine Mischung aus positiven und negativen Entwicklungen. Bedenken hinsichtlich der Kapitalregeln und Abgänge von wichtigen Teammitgliedern sind präsent.
 
-Sentiment-Score 0.222 (4 positiv, 3 neutral, 2 negativ); Themen: Aktienkursprognosen, Kapitalregeln, Unternehmensbewertungen, Marktentwicklungen, Managementwechsel
+Sentiment-Score 0.294 (8 positiv, 6 neutral, 3 negativ); Themen: Aktienbewertungen und Prognosen, Kapitalregeln und Vorschriften, Unternehmensentwicklung und -strategien, Markttrends und -analysen, Personalveränderungen und Abgänge
 
 ## Widersprüche
-Die Fundamentalanalyse zeigt eine hohe Verschuldung, während die Nachrichtenlage überwiegend positive Aspekte hervorhebt. Diese Diskrepanz könnte die Entscheidung der Investoren beeinflussen.
+Keine wesentlichen Widersprüche.
 
 ## Risiken
-- Hohe Verschuldung mit einem Verschuldungsgrad von 3.7 x
-- Niedrige Eigenkapitalquote von 5.6 %
-- Unsicherheiten durch Kapitalregeln und Managementwechsel
-- Gemischte Nachrichtenlage könnte die Marktstimmung belasten
+- Niedrige Eigenkapitalquote
+- Hoher Verschuldungsgrad
+- Bedenken zu Kapitalregeln
+- Abgänge von Schlüsselpersonen

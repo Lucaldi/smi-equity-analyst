@@ -1,0 +1,58 @@
+{
+ "ticker": "CFR.SW",
+ "started_at": "2026-11-29T09:11:45",
+ "duration_s": 3.756,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 3.755,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 707,
+   "tokens_out": 301,
+   "latency_s": 3.75
+  },
+  {
+   "t_s": 3.755,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 3.755,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 3.755,
+   "llm_calls": 1,
+   "cost_chf": 0.00023
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 707,
+  "output_tokens": 301,
+  "cost_chf": 0.00023
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Das Rating ist Halten aufgrund der gemischten Nachrichtenlage und stabilen Fundamentaldaten. Die Umsatzsteigerung von 13% zeigt eine gewisse Resilienz trotz Marktsorgen.",
+  "fundamental_view": "Die operative Marge beträgt 20%, was auf eine hohe Profitabilität hinweist. Das Umsatzwachstum von 4% im Vergleich zum Vorjahr zeigt eine moderate Expansion. Die Verschuldung ist mit einer Eigenkapitalquote von 56% und einer Verschuldungsquote von 18% gesund. Das Kurs-Gewinn-Verhältnis (KGV) liegt bei 32,3, was auf eine hohe Bewertung hinweist.",
+  "news_view": "Die Nachrichtenlage ist durch Bedenken über eine verlangsamte Nachfrage im Luxussegment geprägt. Trotz eines Umsatzanstiegs von 13% gibt es Sorgen über steigende Goldpreise und deren Einfluss auf die Gewinnmargen.",
+  "conflicts": "Die Fundamentaldaten zeigen eine stabile Leistung, während die Nachrichtenlage auf mögliche Marktrisiken hinweist. Diese Diskrepanz wird gewichtet, da die Fundamentaldaten insgesamt stark sind.",
+  "risks": [
+   "Verlangsamte Nachfrage im Luxussegment",
+   "Steigende Rohstoffpreise",
+   "Währungsrisiken durch Euro-Schwankungen",
+   "Globale wirtschaftliche Unsicherheiten"
+  ]
+ }
+}

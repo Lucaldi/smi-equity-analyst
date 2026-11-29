@@ -1,24 +1,25 @@
 # Investment Memo: Nestlé (NESN.SW)
 
 **Rating:** Halten · **Überzeugung:** mittel
+*Rating regelbasiert: Gesamtscore ≥ 6.5 Kaufen, ≤ 4.0 Verkaufen; Sentiment ≥ ±0.4 verschiebt um eine Stufe.*
 
-Nestlé zeigt eine solide Profitabilität, jedoch ist das Umsatzwachstum negativ, was auf mögliche Marktprobleme hinweist. Die Nachrichtenlage ist gemischt, mit positiven Entwicklungen im Technologiebereich, aber auch Herausforderungen durch Schliessungen und regulatorische Probleme. Insgesamt bleibt die Bewertung hoch, was eine vorsichtige Haltung rechtfertigt.
+Rating: Halten. Nestlé zeigt solide Profitabilität, jedoch ist das Umsatzwachstum negativ.
 
 ## Fundamentaldaten
-Die Fundamentalanalyse zeigt eine starke Profitabilität mit einer EBIT-Marge von 13.7 % und einer Eigenkapitalrendite von 27.5 %. Allerdings ist das Umsatzwachstum mit -2 % rückläufig, und die hohe Nettoverschuldung im Verhältnis zum EBITDA könnte ein Risiko darstellen.
+Die EBIT-Marge beträgt 13.7 %, was auf eine solide Profitabilität hinweist. Das Umsatzwachstum liegt bei -2 %, was auf Herausforderungen im Marktumfeld hindeutet. Die Eigenkapitalquote beträgt 25.8 %, was auf moderate finanzielle Stabilität hinweist. Das KGV liegt bei 24.9 x, was auf eine relativ hohe Bewertung hindeutet.
 
 Scores: Profitabilität 7.7, Wachstum 2.0, Bilanz 2.8, Bewertung 4.8, Gesamt 4.3
 
 ## News
-Die Nachrichtenlage ist durch einen negativen Sentiment-Score von -0.1 geprägt, was auf eine überwiegende Anzahl negativer Berichte hinweist. Während positive Entwicklungen im Bereich KI und Technologie vorhanden sind, gibt es auch ernsthafte Herausforderungen durch Schliessungen und regulatorische Probleme.
+Die Nachrichtenlage ist gemischt mit einem Sentiment-Score von -0.1. Wichtige Themen sind Schwierigkeiten im US-Markt und regulatorische Herausforderungen in Indien.
 
-Sentiment-Score -0.1 (5 positiv, 8 neutral, 7 negativ); Themen: Nestlé und KI-Partnerschaften, Schliessungen und Entlassungen, Verkauf von Tochtergesellschaften, Regulatorische Herausforderungen, Umsatzwachstum und Marktbedingungen
+Sentiment-Score -0.1 (5 positiv, 8 neutral, 7 negativ); Themen: Nestlé und AI-Technologie, Schwierigkeiten im US-Markt, Verkauf von Tochtergesellschaften, Regulatorische Herausforderungen in Indien, Entlassungen in Frankreich
 
 ## Widersprüche
-Die Fundamentalanalyse zeigt eine solide Profitabilität, während die Nachrichtenlage durch negative Aspekte wie Schliessungen und regulatorische Herausforderungen belastet ist. Diese Widersprüche führen zu einer vorsichtigen Haltung.
+Es gibt Widersprüche zwischen den positiven Nachrichten über Technologie und den negativen Umsatzentwicklungen. Diese werden gewichtet, da die Herausforderungen im Markt dominieren.
 
 ## Risiken
-- Rückläufiges Umsatzwachstum von -2 %
-- Hohe Nettoverschuldung im Verhältnis zum EBITDA
+- Negatives Umsatzwachstum von -2 %
+- Hohe Ausschüttungsquote von 86.9 %
 - Regulatorische Herausforderungen in Indien
-- Schliessungen von Fabriken und Entlassungen
+- Entlassungen in Frankreich

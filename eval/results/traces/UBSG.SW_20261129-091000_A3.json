@@ -1,0 +1,58 @@
+{
+ "ticker": "UBSG.SW",
+ "started_at": "2026-11-29T09:09:56",
+ "duration_s": 3.651,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 3.65,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 1038,
+   "tokens_out": 294,
+   "latency_s": 3.65
+  },
+  {
+   "t_s": 3.65,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 3.65,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 3.65,
+   "llm_calls": 1,
+   "cost_chf": 0.00027
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 1038,
+  "output_tokens": 294,
+  "cost_chf": 0.00027
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Das Rating ist Halten aufgrund stabiler Erträge und einer soliden Bilanz. Die Unsicherheiten bezüglich der Kapitalvorschriften belasten die Perspektiven.",
+  "fundamental_view": "Die Nettomarge beträgt 16,4%, was auf eine gute Profitabilität hinweist. Der Umsatz wuchs um 4,4% im Vergleich zum Vorjahr. Die Verschuldung ist mit einer Eigenkapitalquote von 5,57% moderat. Das Kurs-Gewinn-Verhältnis liegt bei 19,3, was die Bewertung als angemessen erscheinen lässt.",
+  "news_view": "Die Nachrichtenlage ist gemischt, mit positiven Ergebnissen und Bedenken bezüglich der Kapitalvorschriften. Die Diskussion über die 90%-Regel für Kapitalvorschriften könnte die zukünftige Entwicklung beeinflussen.",
+  "conflicts": "Es gibt einen Widerspruch zwischen den stabilen Fundamentaldaten und den regulatorischen Unsicherheiten. Diese Unsicherheiten wiegen schwerer.",
+  "risks": [
+   "Regulatorische Änderungen könnten die Kapitalanforderungen erhöhen.",
+   "Marktvolatilität könnte die Erträge belasten.",
+   "Abwanderung von Talenten könnte das Wachstum beeinträchtigen.",
+   "Globale wirtschaftliche Unsicherheiten könnten die Nachfrage verringern."
+  ]
+ }
+}

@@ -132,3 +132,18 @@ Ein Eintrag pro Schritt. Grundlage für die Kapitel «Lösungsansatz» und «Ref
 - **Probleme:** Erstmals ein Kaufen-Rating (Novartis); die Schwankung zeigt, dass das Rating an
   der Schwelle vom LLM abhängt. Die Fehler von A sind seltener als im ersten Lauf, aber weiterhin
   selbst gerechnete Werte (z. B. Wachstum 8.5 % bei ABB).
+
+## Schritt 8 – Rating regelbasiert, festere Memo-Gliederung (29.11.2026)
+- **Ziel:** Schwächen von B aus Schritt 7 beheben: Rating schwankte durch das LLM (Novartis),
+  Judge bewertete die Struktur tiefer (3.5) wegen Wiederholungen zwischen den Abschnitten.
+- **Entscheid:**
+  - `compute_rating` im Supervisor (Python): Gesamtscore ≥ 6.5 Kaufen, ≤ 4 Verkaufen, sonst
+    Halten; Sentiment-Score ≥ +0.4 bzw. ≤ −0.4 verschiebt um eine Stufe. Das LLM begründet nur noch.
+  - Gemeinsame Gliederung für A und B (gleiches Ausgabeformat): summary 2 Sätze, fundamental_view
+    je ein Satz zu Profitabilität, Wachstum, Bilanz, Bewertung; keine Wiederholungen und Floskeln.
+- **Ergebnis:** Faktentreue A 94 % (68/72), B 100 % (94/94) → H3 erfüllt. Konsistenz A und B je
+  80 % → H4 erfüllt. Judge A 4.16, B 3.98 (Struktur A 3.9, B 3.6). B vergibt jetzt Kaufen für ABB
+  und Novartis; A bleibt fast immer bei Halten.
+- **Probleme:** Die verbleibende Schwankung von B (Richemont) kommt nicht vom Rating, sondern von
+  den Daten: Die News-Suche lieferte in einem Lauf 5 statt 4 Headlines, der Sentiment-Score wechselte
+  von −0.5 auf −0.2 und damit über die Schwelle. Bei wenigen Headlines ist der Score instabil.

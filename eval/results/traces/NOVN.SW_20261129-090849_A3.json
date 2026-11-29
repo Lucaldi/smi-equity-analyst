@@ -1,0 +1,58 @@
+{
+ "ticker": "NOVN.SW",
+ "started_at": "2026-11-29T09:08:44",
+ "duration_s": 4.27,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 4.269,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 1232,
+   "tokens_out": 326,
+   "latency_s": 4.27
+  },
+  {
+   "t_s": 4.269,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 4.269,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 4.269,
+   "llm_calls": 1,
+   "cost_chf": 0.0003
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 1232,
+  "output_tokens": 326,
+  "cost_chf": 0.0003
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Das Rating ist Halten aufgrund stabiler finanzieller Kennzahlen und moderater Wachstumsprognosen. Die Unsicherheiten in der Pipeline und Marktentwicklungen erfordern Vorsicht.",
+  "fundamental_view": "Die operative Marge beträgt 32,4%, was auf eine hohe Profitabilität hinweist. Der Umsatz wuchs um 8,4% im Vergleich zum Vorjahr. Die Verschuldung ist moderat mit einer Verschuldungsquote von 30,2%. Das Kurs-Gewinn-Verhältnis (KGV) liegt bei 21,5, was die Bewertung im Vergleich zur Branche als fair erscheinen lässt.",
+  "news_view": "Die Nachrichtenlage ist gemischt, mit positiven Entwicklungen in der Pipeline und Bedenken bezüglich der Wachstumsprognosen. Der CEO betont die Bedeutung von KI für die Medikamentenentwicklung, während gleichzeitig eine niedrigere Umsatzwachstumsprognose bis 2031 kommuniziert wurde.",
+  "conflicts": "Es gibt einen Widerspruch zwischen den positiven Nachrichten über die Pipeline und den gesenkten Wachstumszielen. Dieser Widerspruch wird gewichtet, da er die Unsicherheit über zukünftige Einnahmen widerspiegelt.",
+  "risks": [
+   "Abhängigkeit von wenigen Blockbuster-Medikamenten",
+   "Regulatorische Risiken in den USA und Europa",
+   "Wettbewerb durch generische Medikamente",
+   "Negative Auswirkungen von Patentabläufen"
+  ]
+ }
+}

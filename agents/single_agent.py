@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 
-from agents.supervisor import MEMO_SCHEMA, _parse_memo
+from agents.supervisor import MEMO_SCHEMA, MEMO_STYLE, _parse_memo
 from graph.trace import get_tracer
 from tools import llm
 
@@ -18,6 +18,7 @@ SYSTEM_PROMPT = f"""Du bist Aktienanalyst und schreibst ein kurzes Investment Me
 Du bekommst Rohkennzahlen (Jahreszahlen in Berichtswährung, Marktdaten) und Headlines der letzten 90 Tage.
 Berechne die nötigen Kennzahlen selbst (Margen, Wachstum, Verschuldung, Bewertung), beurteile die
 Nachrichtenlage und gib ein Rating. Werte mit null sind nicht verfügbar: nicht nennen, nicht schätzen.
+{MEMO_STYLE}
 Deutsch (Schweizer Schreibweise, ss statt ß).
 Antworte als JSON:
 {MEMO_SCHEMA}"""

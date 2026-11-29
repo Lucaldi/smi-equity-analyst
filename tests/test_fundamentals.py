@@ -103,3 +103,13 @@ def test_sentiment_score():
     assert sentiment_score(["positive", "positive", "negative", "neutral"]) == 0.25
     assert sentiment_score([None, None]) is None
     assert sentiment_score([]) is None
+
+
+def test_compute_rating_rule():
+    from agents.supervisor import compute_rating
+    assert compute_rating(8.3, 0.0) == "Kaufen"
+    assert compute_rating(4.3, -0.1) == "Halten"
+    assert compute_rating(3.9, 0.1) == "Verkaufen"
+    assert compute_rating(6.0, 0.5) == "Kaufen"       # positive News: eine Stufe hoch
+    assert compute_rating(7.0, -0.5) == "Halten"      # negative News: eine Stufe tiefer
+    assert compute_rating(None, 0.3) is None          # ohne Gesamtscore kein Rating

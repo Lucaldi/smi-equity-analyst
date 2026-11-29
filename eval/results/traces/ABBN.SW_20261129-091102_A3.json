@@ -1,0 +1,58 @@
+{
+ "ticker": "ABBN.SW",
+ "started_at": "2026-11-29T09:10:58",
+ "duration_s": 4.048,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 4.048,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 974,
+   "tokens_out": 307,
+   "latency_s": 4.05
+  },
+  {
+   "t_s": 4.048,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 4.048,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 4.048,
+   "llm_calls": 1,
+   "cost_chf": 0.00026
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 974,
+  "output_tokens": 307,
+  "cost_chf": 0.00026
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Das Rating ist Halten, da ABB solide Fundamentaldaten aufweist, jedoch durch negative Marktreaktionen belastet ist. Die Unsicherheiten bezüglich der Robotik-Sparte und AI-Bedenken drücken auf die Aktienkurse.",
+  "fundamental_view": "Die operative Marge beträgt 18,2%, was auf eine starke Profitabilität hinweist. Der Umsatz wuchs um 8,5% im Vergleich zum Vorjahr. Die Verschuldung ist moderat mit einer Verschuldungsquote von 0,55. Das Kurs-Gewinn-Verhältnis (KGV) liegt bei 30,4, was auf eine hohe Bewertung hinweist.",
+  "news_view": "Die Nachrichtenlage ist durch die Übernahme von Ziehl-Abegg und die Unsicherheiten rund um die Robotik-Sparte geprägt. Zudem gibt es Bedenken hinsichtlich der AI-Integration, die die Aktienkurse negativ beeinflussen.",
+  "conflicts": "Es gibt einen Widerspruch zwischen den starken Fundamentaldaten und den negativen Marktreaktionen. Die Unsicherheiten in der Robotik und AI werden stärker gewichtet.",
+  "risks": [
+   "Regulatorische Hürden bei Übernahmen",
+   "Marktvolatilität durch AI-Bedenken",
+   "Abhängigkeit von globalen Lieferketten",
+   "Wettbewerbsdruck im Robotics-Sektor"
+  ]
+ }
+}

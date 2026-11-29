@@ -1,0 +1,58 @@
+{
+ "ticker": "NESN.SW",
+ "started_at": "2026-11-29T09:07:18",
+ "duration_s": 10.4,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 10.4,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 1108,
+   "tokens_out": 306,
+   "latency_s": 10.4
+  },
+  {
+   "t_s": 10.4,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 10.4,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 10.4,
+   "llm_calls": 1,
+   "cost_chf": 0.00028
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 1108,
+  "output_tokens": 306,
+  "cost_chf": 0.00028
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Das Rating ist Halten aufgrund stabiler finanzieller Kennzahlen. Die Herausforderungen im US-Markt und regulatorische Probleme in Indien belasten die Perspektiven.",
+  "fundamental_view": "Die operative Marge beträgt 13,7%, was auf eine solide Profitabilität hinweist. Der Umsatz ist im Vergleich zum Vorjahr um 2,0% gesunken, was auf stagnierendes Wachstum hindeutet. Die Verschuldung ist moderat mit einer Verschuldungsquote von 0,45. Das Kurs-Gewinn-Verhältnis (KGV) liegt bei 24,9, was die Aktie im Vergleich zum Sektor als fair bewertet erscheinen lässt.",
+  "news_view": "Die Nachrichtenlage ist gemischt, mit Fokus auf Kostensenkungen und technologische Innovationen. Regulatorische Herausforderungen in Indien und Marktprobleme in den USA könnten das Wachstum beeinträchtigen.",
+  "conflicts": "Die Fundamentaldaten zeigen eine stabile Profitabilität, während die Nachrichtenlage auf potenzielle Risiken hinweist. Diese Diskrepanz wird gewichtet, da regulatorische Probleme ernsthafte Auswirkungen haben könnten.",
+  "risks": [
+   "Regulatorische Probleme in Indien",
+   "Schwieriger US-Markt für Konsumgüter",
+   "Abhängigkeit von Rohstoffpreisen",
+   "Wettbewerbsdruck im Lebensmittelsektor"
+  ]
+ }
+}

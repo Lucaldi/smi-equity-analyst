@@ -1,0 +1,58 @@
+{
+ "ticker": "UBSG.SW",
+ "started_at": "2026-11-29T09:09:08",
+ "duration_s": 4.61,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 4.609,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 821,
+   "tokens_out": 265,
+   "latency_s": 4.61
+  },
+  {
+   "t_s": 4.609,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 4.609,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 4.609,
+   "llm_calls": 1,
+   "cost_chf": 0.00023
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 821,
+  "output_tokens": 265,
+  "cost_chf": 0.00023
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Das Rating ist Halten aufgrund stabiler finanzieller Kennzahlen. Die Unsicherheiten bezüglich regulatorischer Anforderungen und Kapitalvorschriften belasten die Perspektiven.",
+  "fundamental_view": "Die Profitabilität zeigt sich in einer Nettomarge von 16,4%. Das Umsatzwachstum beträgt 4,4% im Vergleich zum Vorjahr. Die Bilanz ist stabil mit einer Eigenkapitalquote von 5,57%. Die Bewertung ist mit einem KGV von 19,3 moderat.",
+  "news_view": "Die Nachrichtenlage ist geprägt von regulatorischen Herausforderungen und Kapitalanforderungen. Zudem gibt es Bedenken hinsichtlich der Abwanderung von Talenten und der strategischen Ausrichtung.",
+  "conflicts": "Die Fundamentaldaten zeigen eine solide Leistung, während die Nachrichtenlage Unsicherheiten aufweist. Diese Diskrepanz wird gewichtet.",
+  "risks": [
+   "Regulatorische Änderungen könnten die Kapitalanforderungen erhöhen.",
+   "Abwanderung von Talenten könnte das Geschäft beeinträchtigen.",
+   "Marktvolatilität könnte die Erträge belasten.",
+   "Wettbewerb im Finanzsektor bleibt intensiv."
+  ]
+ }
+}

@@ -2,54 +2,20 @@
   "variants": {
     "A": {
       "analyses": 15,
-      "faithfulness": 0.926829268292683,
-      "numbers": 41,
-      "supported": 38,
-      "consistency": 1.0,
-      "ratings": {
-        "NESN.SW": {
-          "Halten": 3
-        },
-        "NOVN.SW": {
-          "Halten": 3
-        },
-        "UBSG.SW": {
-          "Halten": 3
-        },
-        "ABBN.SW": {
-          "Halten": 3
-        },
-        "CFR.SW": {
-          "Halten": 3
-        }
-      },
-      "duration_mean_s": 14.799333333333333,
-      "duration_max_s": 22.14,
-      "cost_mean_chf": 0.00026066666666666664,
-      "cost_max_chf": 0.00031,
-      "tokens_mean": 1199.8,
-      "llm_calls_mean": 1,
-      "judge_mean": 4.0,
-      "judge_completeness": 4,
-      "judge_reasoning": 4,
-      "judge_structure": 4
-    },
-    "B": {
-      "analyses": 15,
-      "faithfulness": 1.0,
-      "numbers": 70,
-      "supported": 70,
+      "faithfulness": 0.9444444444444444,
+      "numbers": 72,
+      "supported": 68,
       "consistency": 0.8,
       "ratings": {
         "NESN.SW": {
           "Halten": 3
         },
         "NOVN.SW": {
-          "Kaufen": 2,
-          "Halten": 1
+          "Halten": 3
         },
         "UBSG.SW": {
-          "Halten": 3
+          "Halten": 2,
+          "Kaufen": 1
         },
         "ABBN.SW": {
           "Halten": 3
@@ -58,16 +24,51 @@
           "Halten": 3
         }
       },
-      "duration_mean_s": 15.164666666666667,
-      "duration_max_s": 21.33,
-      "cost_mean_chf": 0.0007026666666666667,
-      "cost_max_chf": 0.00083,
-      "tokens_mean": 3383,
-      "llm_calls_mean": 3.8666666666666667,
-      "judge_mean": 3.911111111111111,
-      "judge_completeness": 4.133333333333334,
+      "duration_mean_s": 12.266,
+      "duration_max_s": 22.37,
+      "cost_mean_chf": 0.0002613333333333333,
+      "cost_max_chf": 0.0003,
+      "tokens_mean": 1295,
+      "llm_calls_mean": 1,
+      "judge_mean": 4.155555555555556,
+      "judge_completeness": 4.266666666666667,
+      "judge_reasoning": 4.266666666666667,
+      "judge_structure": 3.933333333333333
+    },
+    "B": {
+      "analyses": 15,
+      "faithfulness": 1.0,
+      "numbers": 94,
+      "supported": 94,
+      "consistency": 0.8,
+      "ratings": {
+        "NESN.SW": {
+          "Halten": 3
+        },
+        "NOVN.SW": {
+          "Kaufen": 3
+        },
+        "UBSG.SW": {
+          "Halten": 3
+        },
+        "ABBN.SW": {
+          "Kaufen": 3
+        },
+        "CFR.SW": {
+          "Halten": 2,
+          "Kaufen": 1
+        }
+      },
+      "duration_mean_s": 14.044666666666666,
+      "duration_max_s": 18.8,
+      "cost_mean_chf": 0.0006713333333333334,
+      "cost_max_chf": 0.00072,
+      "tokens_mean": 3313.4,
+      "llm_calls_mean": 3.2,
+      "judge_mean": 3.977777777777778,
+      "judge_completeness": 4.2,
       "judge_reasoning": 4.133333333333334,
-      "judge_structure": 3.466666666666667
+      "judge_structure": 3.6
     }
   },
   "H1": {

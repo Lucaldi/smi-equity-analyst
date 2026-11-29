@@ -85,7 +85,7 @@ def allowed_values(metrics: dict, multiples: dict, scores: dict | None = None,
     fy = metrics.get("fiscal_year")
     if fy:
         values += [fy, fy - 1, fy + 1]
-    values += [90, 0, 1, 2, 3, 4, 5, 6.5, 10]           # Zeitraum, Skalen, Rating-Schwellen aus dem Prompt
+    values += [90, 0, 1, 2, 3, 4, 5, 6.5, 10, 0.4]      # Zeitraum, Skalen, Rating-Schwellen (Supervisor)
     return values
 
 

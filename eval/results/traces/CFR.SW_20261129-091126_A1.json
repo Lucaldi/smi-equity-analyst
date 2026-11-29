@@ -1,0 +1,58 @@
+{
+ "ticker": "CFR.SW",
+ "started_at": "2026-11-29T09:11:23",
+ "duration_s": 3.184,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 3.183,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 719,
+   "tokens_out": 261,
+   "latency_s": 3.18
+  },
+  {
+   "t_s": 3.183,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 3.183,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 3.183,
+   "llm_calls": 1,
+   "cost_chf": 0.00021
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 719,
+  "output_tokens": 261,
+  "cost_chf": 0.00021
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Das Rating ist Halten aufgrund der stabilen finanziellen Basis. Die jüngsten Nachrichten deuten auf eine verlangsamte Nachfrage hin.",
+  "fundamental_view": "Die Profitabilität zeigt sich in einer operativen Marge von 20,0%. Das Umsatzwachstum beträgt 4,0% im Vergleich zum Vorjahr. Die Bilanz ist solide mit einer Verschuldungsquote von 18,7%. Die Bewertung ist mit einem KGV von 32,3 hoch.",
+  "news_view": "Die Nachrichtenlage ist durch einen Rückgang der Nachfrage nach Schmuck geprägt. Trotz eines Umsatzanstiegs von 13% im ersten Halbjahr 2026 sind die Aktien aufgrund steigender Goldpreise gefallen.",
+  "conflicts": "Die Fundamentaldaten zeigen ein solides Wachstum, während die Nachrichten auf eine nachlassende Nachfrage hinweisen. Dies wird gewichtet, da die Marktreaktion übertrieben erscheinen könnte.",
+  "risks": [
+   "Verlangsamte Nachfrage im Luxussegment",
+   "Steigende Rohstoffpreise",
+   "Währungsrisiken durch Euro-Schwankungen",
+   "Globale wirtschaftliche Unsicherheiten"
+  ]
+ }
+}

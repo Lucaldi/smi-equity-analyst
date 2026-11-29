@@ -1,0 +1,58 @@
+{
+ "ticker": "ABBN.SW",
+ "started_at": "2026-11-29T09:10:38",
+ "duration_s": 4.067,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 4.065,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 918,
+   "tokens_out": 288,
+   "latency_s": 4.06
+  },
+  {
+   "t_s": 4.065,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 4.065,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 4.065,
+   "llm_calls": 1,
+   "cost_chf": 0.00025
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 918,
+  "output_tokens": 288,
+  "cost_chf": 0.00025
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Das Rating ist Halten aufgrund stabiler finanzieller Kennzahlen und Unsicherheiten im Robotics-Segment. Die Übernahme von Ziehl-Abegg könnte langfristig positive Impulse setzen.",
+  "fundamental_view": "Die operative Marge beträgt 18,2%, was auf eine solide Profitabilität hinweist. Der Umsatz wuchs um 8,5% im Vergleich zum Vorjahr. Die Verschuldung ist moderat mit einer Verschuldungsquote von 18,5%. Das Kurs-Gewinn-Verhältnis (KGV) liegt bei 30,4, was auf eine hohe Bewertung hinweist.",
+  "news_view": "Die Nachrichtenlage ist geprägt von Unsicherheiten bezüglich der Robotics-Sparte und der Übernahme von Ziehl-Abegg. Die Blockade der SoftBank-Übernahme in China hat die Marktstimmung belastet.",
+  "conflicts": "Die Fundamentaldaten zeigen eine starke Leistung, während die Nachrichtenlage Unsicherheiten aufweist. Diese Diskrepanz könnte die Aktienkurse kurzfristig belasten.",
+  "risks": [
+   "Regulatorische Hürden bei Übernahmen",
+   "Volatilität im Robotics-Segment",
+   "Abhängigkeit von globalen Lieferketten",
+   "Marktrisiken durch AI-Bedenken"
+  ]
+ }
+}

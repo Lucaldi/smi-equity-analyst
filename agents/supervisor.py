@@ -11,13 +11,22 @@ from tools import llm
 NODE = "supervisor"
 RATINGS = ("Kaufen", "Halten", "Verkaufen")
 
-MEMO_SCHEMA = """{"rating": "Kaufen" | "Halten" | "Verkaufen",
- "conviction": "hoch" | "mittel" | "tief",
- "summary": "3–4 Sätze Gesamteinschätzung",
- "fundamental_view": "2–3 Sätze",
- "news_view": "2–3 Sätze",
- "conflicts": "Widersprüche zwischen Fundamentaldaten und News und wie du sie gewichtest (1–2 Sätze)",
- "risks": ["2–4 Risiken"]}"""
+# Regelbasiertes Rating (Python, nicht LLM): Gesamtscore 0–10 bestimmt die Stufe,
+# eine klar positive/negative Nachrichtenlage verschiebt um eine Stufe.
+BUY_SCORE, SELL_SCORE = 6.5, 4.0
+NEWS_SHIFT = 0.4   # |Sentiment-Score| ab dem die Nachrichtenlage das Rating verschiebt
+
+# Gemeinsame Gliederung für Supervisor und Single-Agent (gleiches Ausgabeformat für die Evaluation)
+MEMO_FIELDS = """ "conviction": "hoch" | "mittel" | "tief",
+ "summary": "2 Sätze: Rating und der wichtigste Grund dafür",
+ "fundamental_view": "4 Sätze, je einer zu Profitabilität, Wachstum, Bilanz und Bewertung, jeweils mit Kennzahl",
+ "news_view": "2 Sätze: Nachrichtenlage und die wichtigsten Themen",
+ "conflicts": "1–2 Sätze: Widerspruch zwischen Fundamentaldaten und News und wie er gewichtet wird; sonst 'Keine wesentlichen Widersprüche.'",
+ "risks": ["2–4 konkrete Risiken, je höchstens 12 Wörter"]"""
+MEMO_SCHEMA = '{"rating": "Kaufen" | "Halten" | "Verkaufen",\n' + MEMO_FIELDS + "}"
+MEMO_STYLE = """- Jeder Abschnitt bringt neue Information: keine Wiederholung zwischen summary und den übrigen
+  Abschnitten, keine Floskeln («insgesamt», «es ist wichtig», «abwartende Haltung»).
+- Kurze, sachliche Sätze."""
 
 SYSTEM_PROMPT = f"""Du bist leitender Aktienanalyst und schreibst ein kurzes Investment Memo zu einem SMI-Titel.
 Du bekommst die Ergebnisse zweier Spezialisten: Fundamentalanalyse (Faktentabelle mit regelbasierten
@@ -25,11 +34,24 @@ Scores 0–10 und Interpretation) und Newsanalyse (Sentiment-Score −1 bis +1, 
 Regeln:
 - Verwende ausschliesslich Zahlen aus den Unterlagen, exakt wie angegeben. Rechne nichts neu.
 - Werte mit 'n/a' sind nicht verfügbar: nicht nennen, nicht schätzen.
-- Orientierung für das Rating: Gesamtscore ≥ 6.5 spricht für Kaufen, ≤ 4 für Verkaufen, dazwischen Halten;
-  eine klar negative oder positive Nachrichtenlage kann um eine Stufe verschieben. Begründe Abweichungen.
+- Das Rating ist vorgegeben (regelbasiert aus Gesamtscore und Sentiment). Übernimm es und begründe es
+  aus den Fakten; ändere es nicht.
+{MEMO_STYLE}
 - Deutsch (Schweizer Schreibweise, ss statt ß).
 Antworte als JSON:
-{MEMO_SCHEMA}"""
+{{{MEMO_FIELDS}}}"""
+
+
+def compute_rating(overall: float | None, sentiment: float | None) -> str | None:
+    """Kaufen/Halten/Verkaufen aus Gesamtscore (0–10) und Sentiment-Score (−1 bis +1); ohne Score None."""
+    if overall is None:
+        return None
+    level = 0 if overall >= BUY_SCORE else 2 if overall <= SELL_SCORE else 1   # Index in RATINGS
+    if sentiment is not None and sentiment >= NEWS_SHIFT:
+        level = max(level - 1, 0)
+    elif sentiment is not None and sentiment <= -NEWS_SHIFT:
+        level = min(level + 1, 2)
+    return RATINGS[level]
 
 
 def render_memo(memo: dict, state: AnalysisState) -> str:
@@ -38,7 +60,9 @@ def render_memo(memo: dict, state: AnalysisState) -> str:
     scores = f.get("scores") or {}
     lines = [
         f"# Investment Memo: {state.get('company')} ({state['ticker']})", "",
-        f"**Rating:** {memo.get('rating', 'n/a')} · **Überzeugung:** {memo.get('conviction', 'n/a')}", "",
+        f"**Rating:** {memo.get('rating', 'n/a')} · **Überzeugung:** {memo.get('conviction', 'n/a')}",
+        f"*Rating regelbasiert: Gesamtscore ≥ {BUY_SCORE} Kaufen, ≤ {SELL_SCORE} Verkaufen; "
+        f"Sentiment ≥ ±{NEWS_SHIFT} verschiebt um eine Stufe.*", "",
         memo.get("summary", ""), "",
         "## Fundamentaldaten", memo.get("fundamental_view", ""), "",
         "Scores: " + ", ".join(f"{SCORE_LABELS[k]} {scores.get(k, 'n/a')}" for k in SCORE_LABELS), "",
@@ -57,12 +81,12 @@ def render_memo(memo: dict, state: AnalysisState) -> str:
     return ("\n".join(lines) + "\n").replace("ß", "ss")   # Schweizer Schreibweise
 
 
-def _parse_memo(content: str) -> dict:
+def _parse_memo(content: str, rating_required: bool = True) -> dict:
     try:
         memo = json.loads(content)
     except json.JSONDecodeError:
         return {"rating": None, "summary": content}
-    if memo.get("rating") not in RATINGS:
+    if rating_required and memo.get("rating") not in RATINGS:
         memo["rating"] = None   # ungültiges Rating nicht raten
     return memo
 
@@ -75,7 +99,11 @@ def run_supervisor(state: AnalysisState) -> dict:
     tracer = get_tracer()
     f, n = state.get("fundamental"), state.get("news")
     with tracer.node(NODE):
-        parts = [f"Unternehmen: {state.get('company')} ({state['ticker']})"]
+        overall = ((f or {}).get("scores") or {}).get("overall")
+        sentiment = (n or {}).get("sentiment_score")
+        rating = tracer.tool(NODE, "compute_rating", compute_rating, overall, sentiment)
+        parts = [f"Unternehmen: {state.get('company')} ({state['ticker']})",
+                 f"Vorgegebenes Rating: {rating or 'nicht bestimmbar (kein Gesamtscore)'}"]
         if f:
             parts += ["## Fundamentalanalyse", fact_table(f["metrics"], f["multiples"], f["scores"]),
                       "Interpretation: " + json.dumps(f["rationale"], ensure_ascii=False)]
@@ -93,6 +121,7 @@ def run_supervisor(state: AnalysisState) -> dict:
         response = llm.chat([{"role": "system", "content": SYSTEM_PROMPT},
                              {"role": "user", "content": "\n\n".join(parts)}], json_mode=True)
         tracer.llm_call(NODE, response, purpose="Memo")
-        memo = _parse_memo(response.content)
+        memo = _parse_memo(response.content, rating_required=False)
+        memo["rating"] = rating   # Rating aus Python, nicht vom LLM
         tracer.result(NODE, {"rating": memo.get("rating"), "conviction": memo.get("conviction")})
     return {"memo": memo}

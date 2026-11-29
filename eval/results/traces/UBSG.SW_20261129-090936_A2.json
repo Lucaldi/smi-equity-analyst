@@ -1,0 +1,58 @@
+{
+ "ticker": "UBSG.SW",
+ "started_at": "2026-11-29T09:09:32",
+ "duration_s": 3.751,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 3.75,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 1098,
+   "tokens_out": 282,
+   "latency_s": 3.75
+  },
+  {
+   "t_s": 3.75,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Kaufen"
+   }
+  },
+  {
+   "t_s": 3.75,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 3.75,
+   "llm_calls": 1,
+   "cost_chf": 0.00027
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 1098,
+  "output_tokens": 282,
+  "cost_chf": 0.00027
+ },
+ "memo": {
+  "rating": "Kaufen",
+  "conviction": "hoch",
+  "summary": "Das Rating ist Kaufen aufgrund des starken Gewinnwachstums und der soliden Bilanz. UBS zeigt eine positive Entwicklung in einem herausfordernden Marktumfeld.",
+  "fundamental_view": "Die Nettomarge beträgt 16,4%, was auf eine hohe Profitabilität hinweist. Der Umsatz wuchs um 4,4% im Vergleich zum Vorjahr. Die Verschuldung ist moderat mit einer Eigenkapitalquote von 5,57%. Das Kurs-Gewinn-Verhältnis (KGV) liegt bei 19,3, was im Vergleich zur Branche attraktiv ist.",
+  "news_view": "Die Nachrichtenlage ist gemischt, mit positiven Gewinnberichten und Bedenken hinsichtlich regulatorischer Anforderungen. Wichtige Themen sind die Kapitalregeln und die Integration von Credit Suisse.",
+  "conflicts": "Es gibt einen Widerspruch zwischen den positiven Fundamentaldaten und den regulatorischen Herausforderungen. Dieser wird jedoch durch das starke Gewinnwachstum gewichtet.",
+  "risks": [
+   "Regulatorische Änderungen könnten die Kapitalanforderungen erhöhen.",
+   "Marktvolatilität könnte die Erträge belasten.",
+   "Wettbewerb im Finanzsektor nimmt zu.",
+   "Integration von Credit Suisse könnte Herausforderungen mit sich bringen."
+  ]
+ }
+}
