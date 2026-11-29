@@ -24,7 +24,7 @@ Ein Eintrag pro Schritt. Grundlage für die Kapitel «Lösungsansatz» und «Ref
 - **Ziel:** ca. 150 SMI-Headlines als Testset für H2, aus seriösen Quellen
 - **Entscheid:** News aus yfinance (ohne Bewertungs-Blogs) plus Tavily auf einer festen Liste
   englischsprachiger Qualitätsmedien. Dieselbe Funktion (`tools/news_fetcher.fetch_news`) für
-  News-Agent und Testset. Labeling nicht mit einem der verglichenen Modelle (Zirkelschluss).
+  News-Agent und Testset.
 - **Ergebnis:** 146 Headlines aus 33 Quellen in `nlp/label_smi_headlines.csv`, alle 20 Titel
   vertreten. Labeling-Werkzeug `nlp/label_tool.py`, Richtlinie `nlp/LABELING.md`.
   8 Offline-Tests für den News-Fetcher.

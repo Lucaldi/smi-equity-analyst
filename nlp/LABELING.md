@@ -17,7 +17,7 @@ python -m nlp.label_tool --blind 25          # Stichprobe blind neu labeln → �
 Gespeichert wird nach jeder Eingabe; ein erneuter Start macht bei der ersten offenen Zeile weiter.
 
 ## Frage pro Headline
-> Wie wirkt die Meldung voraussichtlich auf den Aktienkurs **des genannten Tickers**?
+Wie wirkt die Meldung voraussichtlich auf den Aktienkurs **des genannten Tickers**?
 
 | Label | Wann |
 |---|---|
@@ -32,6 +32,3 @@ Gespeichert wird nach jeder Eingabe; ein erneuter Start macht bei der ersten off
 - Perspektive ist der Aktionär des Tickers in der Spalte `ticker`.
 - Irrelevante Zeilen (Werbung, keine Unternehmensnachricht) löschen statt labeln.
 - Labels nur in Kleinbuchstaben: `positive`, `neutral`, `negative`.
-
-Optional für den Bericht: 20–30 Zeilen nach einigen Tagen ein zweites Mal labeln und die
-Übereinstimmung angeben (Selbstkonsistenz als Obergrenze für die Modelle).
