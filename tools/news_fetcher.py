@@ -207,11 +207,27 @@ def fetch_news(ticker: str, company: str, lookback_days: int = 90, max_items: in
     """Holt News aus yfinance und Tavily, entfernt Duplikate und Meldungen ohne Bezug zum Unternehmen.
 
     Ergebnis nach Datum absteigend sortiert; Meldungen ohne Datum zuletzt.
+    Fällt eine Quelle aus (z. B. Yahoo-Störung), wird mit den übrigen weitergearbeitet;
+    nur wenn keine Quelle Meldungen liefert und mindestens eine fehlschlug, wird der Fehler
+    weitergereicht (sonst stünde im Memo fälschlich «keine News gefunden»).
     """
+    sources = (("yfinance", lambda: fetch_yfinance(ticker)),
+               ("tavily", lambda: fetch_tavily(ticker, company, lookback_days)))
+    raw: list[NewsItem] = []
+    errors: list[Exception] = []
+    for name, fetch in sources:
+        try:
+            raw.extend(fetch())
+        except Exception as e:   # Quellenfehler isolieren, andere Quellen trotzdem nutzen
+            log.warning("News-Quelle %s fehlgeschlagen: %r", name, e)
+            errors.append(e)
+    if errors and not raw:
+        raise errors[0]
+
     cutoff = (date.today() - timedelta(days=lookback_days)).isoformat()
     seen: set[str] = set()
     items: list[NewsItem] = []
-    for item in fetch_yfinance(ticker) + fetch_tavily(ticker, company, lookback_days):
+    for item in raw:
         key = normalize_title(item["title"])
         if is_duplicate(key, seen) or not is_relevant(item["title"], ticker, company):
             continue

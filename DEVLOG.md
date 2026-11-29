@@ -147,3 +147,21 @@ Ein Eintrag pro Schritt. Grundlage für die Kapitel «Lösungsansatz» und «Ref
 - **Probleme:** Die verbleibende Schwankung von B (Richemont) kommt nicht vom Rating, sondern von
   den Daten: Die News-Suche lieferte in einem Lauf 5 statt 4 Headlines, der Sentiment-Score wechselte
   von −0.5 auf −0.2 und damit über die Schwelle. Bei wenigen Headlines ist der Score instabil.
+
+## Schritt 9 – News-Ausfall abfangen, Trace-Anzeige (29.11.2026)
+- **Ziel:** Ein Ausfall von Yahoo Finance soll den News-Agent nicht ganz stoppen; Traces sollen
+  ohne Lesen des Roh-JSON nachvollziehbar sein.
+- **Entscheid:**
+  - `fetch_news` ruft yfinance und Tavily je einzeln mit Fehlerbehandlung auf. Fällt eine Quelle
+    aus, wird mit der anderen weitergearbeitet. Liefert keine Quelle Meldungen und ist mindestens
+    eine fehlgeschlagen, wird der Fehler weitergereicht, damit im Memo der Ausfall steht und nicht
+    fälschlich «keine News gefunden».
+  - `python -m graph.show_trace [Datei]` (ohne Argument der neueste Trace): gruppiert nach Agent,
+    pro Agent Start, Dauer, LLM-Aufrufe und Kosten, darunter Tools mit verständlichem Namen und
+    Ergebnis (ohne Argumente), LLM-Aufrufe mit Zweck und Tokens, Ergebnis und Fehler. Nur
+    Standardbibliothek, läuft ab Python 3.11.
+- **Ergebnis:** 7 neue Offline-Tests, insgesamt 28 Tests grün (auch unter Python 3.11 geprüft).
+- **Probleme:** Im Lauf NESN.SW (21:04) meldete yfinance `YAHOO! FINANCE IS CURRENTLY DOWN!`;
+  der News-Agent brach ab, das Memo entstand nur aus Fundamentaldaten. Kurz darauf lieferte
+  dieselbe Abfrage wieder 20 Headlines, es war also eine kurze Störung des News-Endpunkts.
+  Ohne `TAVILY_API_KEY` ist yfinance die einzige Quelle, dann hilft die Ausweichlogik nicht.
