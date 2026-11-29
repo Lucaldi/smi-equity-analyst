@@ -65,6 +65,10 @@ Danach die Werte in `.env` eintragen. Die Datei wird nie committet.
   manuell heruntergeladenes PDF (`file:`); bei schwierigen PDFs Seitenzahlen von Hand (`pages:`). Ein neuer Titel
   bekommt hier einen Eintrag mit der PDF-URL; ohne Eintrag wird nur `yfinance` genutzt.
   IR-Seiten werden nicht automatisch durchsucht.
+- **Richemont (`CFR.SW`):** Die IR-Seite bietet keinen Direktlink. Den Geschäftsbericht FY2026
+  manuell herunterladen und als `data/reports/richemont-fy26-annual-report.pdf` ablegen. Fehlt die
+  Datei, nutzt der Agent für Richemont nur `yfinance` (mit Hinweis), und `eval.h1_extraction`
+  wertet Richemont nicht aus.
 
 ## Anwendung
 
