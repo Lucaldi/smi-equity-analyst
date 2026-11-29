@@ -2,23 +2,23 @@
 
 **Rating:** Halten · **Überzeugung:** mittel
 
-ABB zeigt eine solide Fundamentalanalyse mit einem Gesamtscore von 6.9, was auf eine positive Geschäftsentwicklung hinweist. Die Nachrichtenlage ist jedoch gemischt, mit einem negativen Sentiment-Score von -0.083, was die Einschätzung etwas trübt. Daher empfehlen wir, die Aktie zu halten und die weitere Entwicklung zu beobachten.
+ABB zeigt eine solide Fundamentalanalyse mit einem Gesamtscore von 7.0, was auf eine positive Geschäftsentwicklung hinweist. Die Nachrichtenlage ist jedoch gemischt, mit einem negativen Sentiment-Score von -0.133, was auf Unsicherheiten hinweist. Daher empfehlen wir, die Aktie zu halten und die Entwicklungen genau zu beobachten.
 
 ## Fundamentaldaten
-ABB weist eine hohe Profitabilität und ein starkes Umsatzwachstum auf, was durch eine solide Bilanz unterstützt wird. Die hohe Bewertung könnte jedoch potenzielle Anleger abschrecken und sollte im Auge behalten werden.
+Die Fundamentalanalyse zeigt eine hohe Profitabilität und ein starkes Umsatzwachstum, unterstützt durch eine solide Bilanz. Die hohe Bewertung könnte jedoch potenzielle Investoren abschrecken.
 
-Scores: Profitabilität 8.6, Wachstum 9.1, Bilanz 7.4, Bewertung 2.6, Gesamt 6.9
+Scores: Profitabilität 8.6, Wachstum 9.1, Bilanz 7.6, Bewertung 2.6, Gesamt 7.0
 
 ## News
-Die Nachrichtenlage ist durch eine bedeutende Übernahme und steigende US-Aufträge geprägt, jedoch gibt es auch Bedenken hinsichtlich der Aktienkurse und der Auswirkungen von AI. Der negative Sentiment-Score deutet darauf hin, dass die Marktstimmung nicht durchweg positiv ist.
+Die Nachrichtenlage ist durch bedeutende Übernahmepläne und steigende US-Aufträge geprägt, jedoch gibt es auch Unsicherheiten bezüglich der Robotics-Sparte und regulatorische Hürden. Der negative Sentiment-Score deutet auf Bedenken hin, die das Vertrauen in die Aktie beeinträchtigen könnten.
 
-Sentiment-Score -0.083 (2 positiv, 7 neutral, 3 negativ); Themen: Übernahme von Ziehl-Abegg, Robotics-Unit und SoftBank, Joint Venture mit Mitsubishi, US-Aufträge steigen, Aktienkurs und AI-Bedenken
+Sentiment-Score -0.133 (3 positiv, 7 neutral, 5 negativ); Themen: Übernahme von Ziehl-Abegg, Robotics-Unit und SoftBank, Joint Venture mit Mitsubishi, US-Aufträge steigen, Aktienkurs und AI-Bedenken
 
 ## Widersprüche
-Die Fundamentaldaten zeigen eine starke Performance, während die Nachrichtenlage gemischte Signale sendet, insbesondere durch den negativen Sentiment-Score. Dies führt zu einer vorsichtigen Haltung und rechtfertigt die Empfehlung, die Aktie zu halten.
+Die Fundamentaldaten sind insgesamt positiv, während die Nachrichtenlage gemischte Signale sendet. Die Unsicherheiten in den Nachrichten könnten die positive Bewertung der Fundamentaldaten etwas relativieren.
 
 ## Risiken
-- Hohe Bewertung könnte potenzielle Anleger abschrecken
-- Abhängigkeit von globalen Marktbedingungen
-- Bedenken hinsichtlich der Auswirkungen von AI auf die Ergebnisse
-- Unsicherheiten durch Übernahmen und Joint Ventures
+- Hohe Bewertung mit einem KGV von 30.4 x
+- Unsicherheiten bezüglich der Robotics-Sparte
+- Regulatorische Hürden in China
+- AI-Bedenken, die das Geschäft beeinträchtigen könnten

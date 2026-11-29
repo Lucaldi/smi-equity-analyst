@@ -1,20 +1,20 @@
 {
  "ticker": "NOVN.SW",
- "started_at": "2026-11-28T10:36:07",
- "duration_s": 13.678,
+ "started_at": "2026-11-29T08:51:24",
+ "duration_s": 18.654,
  "events": [
   {
-   "t_s": 0.006,
+   "t_s": 0.007,
    "node": "fundamental",
    "kind": "start"
   },
   {
-   "t_s": 0.014,
+   "t_s": 0.021,
    "node": "news",
    "kind": "start"
   },
   {
-   "t_s": 0.643,
+   "t_s": 0.839,
    "node": "fundamental",
    "kind": "tool",
    "tool": "collect_kennzahlen",
@@ -23,20 +23,20 @@
    ],
    "result": {
     "fiscal_year": 2025,
-    "aus_report": 0,
-    "aus_yfinance": 23,
-    "validierung_ok": null
+    "aus_report": 15,
+    "aus_yfinance": 8,
+    "validierung_ok": "9/12"
    },
-   "duration_s": 0.637
+   "duration_s": 0.833
   },
   {
-   "t_s": 0.643,
+   "t_s": 0.839,
    "node": "fundamental",
    "kind": "tool",
    "tool": "compute_multiples",
    "args": [
     {
-     "revenue": 56674000000.0,
+     "revenue": 54532000000.0,
      "operating_profit": 17644000000.0,
      "net_income": 13984000000.0,
      "eps_diluted": 7.15,
@@ -44,12 +44,12 @@
      "total_liabilities": 64400000000.0,
      "total_equity": 46130000000.0,
      "cash": 11435000000.0,
-     "total_debt": 35376000000.0,
+     "total_debt": 33537000000.0,
      "operating_cash_flow": 19144000000.0,
-     "capex": 3900000000.0,
+     "capex": 1548000000.0,
      "depreciation_amortization": 5325000000.0,
      "dividends_paid": 7818000000.0,
-     "revenue_prev": 51722000000.0,
+     "revenue_prev": 50317000000.0,
      "fiscal_year": 2025,
      "currency": "USD",
      "price": 153.76330935955048,
@@ -62,46 +62,79 @@
     }
    ],
    "result": {
-    "revenue_growth": 0.096,
-    "operating_margin": 0.311,
+    "revenue_growth": 0.084,
+    "operating_margin": 0.324,
     "pe": 21.505
    },
    "duration_s": 0.0
   },
   {
-   "t_s": 0.643,
+   "t_s": 0.84,
    "node": "fundamental",
    "kind": "tool",
    "tool": "score_dimensions",
    "args": [
     {
-     "revenue_growth": 0.09574262402845979,
-     "operating_margin": 0.31132441684017365,
-     "net_margin": 0.24674453894201928,
+     "revenue_growth": 0.08376890514140345,
+     "operating_margin": 0.3235531431086335,
+     "net_margin": 0.2564365876916306,
      "ebitda": 22969000000.0,
      "roe": 0.3031432907001951,
      "equity_ratio": 0.41577661808578714,
-     "debt_to_equity": 0.766876219380013,
-     "net_debt": 23941000000.0,
-     "net_debt_to_ebitda": 1.0423179067438721,
-     "free_cash_flow": 15244000000.0,
-     "fcf_margin": 0.2689769559233511,
+     "debt_to_equity": 0.72701062215478,
+     "net_debt": 22102000000.0,
+     "net_debt_to_ebitda": 0.9622534720710523,
+     "free_cash_flow": 17596000000.0,
+     "fcf_margin": 0.32267292598841046,
      "market_cap": 290401013042.1406,
-     "enterprise_value": 314342013042.1406,
+     "enterprise_value": 312503013042.1406,
      "pe": 21.50535795238468,
-     "ev_ebitda": 13.685489705348106,
-     "ev_sales": 5.546494213257237,
+     "ev_ebitda": 13.605425270675285,
+     "ev_sales": 5.73063546252,
      "pb": 6.295274507742047,
-     "fcf_yield": 0.05249292982937327,
+     "fcf_yield": 0.06059207512973314,
      "dividend_yield": 0.028793774319066146,
      "payout_ratio": 0.5590675057208238
     }
    ],
-   "result": "{\"profitability\": 10.0, \"growth\": 9.7, \"balance_sheet\": 7.6, \"valuation\": 6.0, \"overall\": 8.3}",
+   "result": "{\"profitability\": 10.0, \"growth\": 8.9, \"balance_sheet\": 7.7, \"valuation\": 6.3, \"overall\": 8.2}",
    "duration_s": 0.0
   },
   {
-   "t_s": 1.413,
+   "t_s": 4.609,
+   "node": "fundamental",
+   "kind": "llm",
+   "purpose": "Interpretation Kennzahlen",
+   "model": "gpt-4o-mini",
+   "tokens_in": 619,
+   "tokens_out": 363,
+   "latency_s": 3.77
+  },
+  {
+   "t_s": 4.609,
+   "node": "fundamental",
+   "kind": "result",
+   "summary": {
+    "scores": {
+     "profitability": 10.0,
+     "growth": 8.9,
+     "balance_sheet": 7.7,
+     "valuation": 6.3,
+     "overall": 8.2
+    },
+    "summary": "Novartis präsentiert sich als finanziell starkes Unternehmen mit hoher Profitabilität und solidem Wachstum. Die Bilanz ist gesund, während die Bewertung moderat bleibt. Dennoch sollten Investoren die branchenspezifischen Risiken im Auge behalten."
+   }
+  },
+  {
+   "t_s": 4.609,
+   "node": "fundamental",
+   "kind": "end",
+   "duration_s": 4.602,
+   "llm_calls": 1,
+   "cost_chf": 0.00025
+  },
+  {
+   "t_s": 12.29,
    "node": "news",
    "kind": "tool",
    "tool": "fetch_news",
@@ -114,15 +147,15 @@
    "result": {
     "anzahl": 20,
     "quellen": {
-     "Fierce Pharma": 3,
+     "Investing.com": 3,
      "MT Newswires": 2,
-     "Investing.com": 2
+     "The Wall Street Journal": 2
     }
    },
-   "duration_s": 1.4
+   "duration_s": 12.269
   },
   {
-   "t_s": 1.425,
+   "t_s": 12.316,
    "node": "news",
    "kind": "tool",
    "tool": "classify_sentiment",
@@ -141,144 +174,111 @@
      "Novartis eyes Rhapsido’s broader use on positive urticaria data drop",
      "Amgen, In A Buy Zone, Unveils Highly Anticipated Novartis-Rivaling Sjogren's Data",
      "How IBD Stock Of The Day TG Therapeutics Is Catching Up To Roche, Novartis",
-     "Former Novartis CEO on What AI Can’t Replace in the Workplace",
      "Update: Market Chatter: Novartis Reports Two Confirmed Tumor Cases Linked to Neuromuscular Gene Therapy",
-     "Novartis confirms more reported tumor cases in Zolgensma patients as SMA groups seek details",
      "Deutsche Bank turns bearish on Novartis as shares recover failed trial losses",
      "Geron’s Rytelo stumbles in phase 3 as Novartis gears up for post-JAK inhibitor blood cancer bid",
      "Novartis CEO says AI has tangibly improved P&L for the first time",
+     "Novartis raises profit outlook after strong Q3 sales growth; shares rise",
+     "Novartis Raises Earnings Guidance Despite Third-Quarter Profit Decline",
      "Novartis shareholder calls for board overhaul following costly deal setbacks: Reuters"
     ]
    ],
    "result": {
-    "neutral": 6,
-    "negative": 7,
-    "positive": 7
+    "neutral": 5,
+    "negative": 6,
+    "positive": 9
    },
-   "duration_s": 0.012
+   "duration_s": 0.026
   },
   {
-   "t_s": 4.52,
+   "t_s": 14.301,
    "node": "news",
    "kind": "llm",
    "purpose": "Themen und Begründung",
    "model": "gpt-4o-mini",
-   "tokens_in": 837,
-   "tokens_out": 150,
-   "latency_s": 3.1
+   "tokens_in": 833,
+   "tokens_out": 130,
+   "latency_s": 1.98
   },
   {
-   "t_s": 4.52,
+   "t_s": 14.301,
    "node": "news",
    "kind": "result",
    "summary": {
-    "score": 0.0,
+    "score": 0.15,
     "counts": {
-     "positive": 7,
-     "neutral": 6,
-     "negative": 7
+     "positive": 9,
+     "neutral": 5,
+     "negative": 6
     },
     "themes": [
-     "AI und Medikamentenentwicklung",
-     "Verkaufserwartungen und Wachstumsprognosen",
-     "Krebsbehandlungen und Sicherheitsbedenken",
-     "Pipeline und Produktfreigaben",
-     "Führungswechsel und Unternehmensstrategie"
+     "AI in Drug Development",
+     "Sales Growth Forecasts",
+     "Regulatory Approvals",
+     "Market Challenges",
+     "Pipeline Developments"
     ]
    }
   },
   {
-   "t_s": 4.52,
+   "t_s": 14.301,
    "node": "news",
    "kind": "end",
-   "duration_s": 4.507,
-   "llm_calls": 1,
-   "cost_chf": 0.00017
-  },
-  {
-   "t_s": 6.907,
-   "node": "fundamental",
-   "kind": "llm",
-   "purpose": "Interpretation Kennzahlen",
-   "model": "gpt-4o-mini",
-   "tokens_in": 619,
-   "tokens_out": 343,
-   "latency_s": 6.26
-  },
-  {
-   "t_s": 6.907,
-   "node": "fundamental",
-   "kind": "result",
-   "summary": {
-    "scores": {
-     "profitability": 10.0,
-     "growth": 9.7,
-     "balance_sheet": 7.6,
-     "valuation": 6.0,
-     "overall": 8.3
-    },
-    "summary": "Novartis präsentiert sich als finanziell starkes Unternehmen mit hoher Profitabilität und solidem Wachstum. Die Bilanz ist stabil, jedoch gibt es Risiken, die aus der Branche resultieren. Insgesamt bleibt das Unternehmen eine attraktive Investitionsmöglichkeit."
-   }
-  },
-  {
-   "t_s": 6.907,
-   "node": "fundamental",
-   "kind": "end",
-   "duration_s": 6.902,
+   "duration_s": 14.28,
    "llm_calls": 2,
    "cost_chf": 0.00041
   },
   {
-   "t_s": 6.908,
+   "t_s": 14.302,
    "node": "supervisor",
    "kind": "start"
   },
   {
-   "t_s": 13.674,
+   "t_s": 18.635,
    "node": "supervisor",
    "kind": "llm",
    "purpose": "Memo",
    "model": "gpt-4o-mini",
-   "tokens_in": 1243,
-   "tokens_out": 314,
-   "latency_s": 6.77
+   "tokens_in": 1247,
+   "tokens_out": 349,
+   "latency_s": 4.33
   },
   {
-   "t_s": 13.674,
+   "t_s": 18.635,
    "node": "supervisor",
    "kind": "result",
    "summary": {
-    "rating": "Halten",
-    "conviction": "mittel"
+    "rating": "Kaufen",
+    "conviction": "hoch"
    }
   },
   {
-   "t_s": 13.674,
+   "t_s": 18.635,
    "node": "supervisor",
    "kind": "end",
-   "duration_s": 6.766,
+   "duration_s": 4.332,
    "llm_calls": 1,
-   "cost_chf": 0.0003
+   "cost_chf": 0.00032
   }
  ],
  "usage": {
   "calls": 3,
   "input_tokens": 2699,
-  "output_tokens": 807,
-  "cost_chf": 0.00071
+  "output_tokens": 842,
+  "cost_chf": 0.00073
  },
  "memo": {
-  "rating": "Halten",
-  "conviction": "mittel",
-  "summary": "Novartis zeigt eine solide finanzielle Basis mit hoher Profitabilität und stabilem Wachstum. Die gemischte Nachrichtenlage, die sowohl positive als auch negative Aspekte umfasst, führt zu einer vorsichtigen Haltung. Insgesamt bleibt das Unternehmen jedoch eine interessante Option für Investoren.",
-  "fundamental_view": "Die Fundamentalanalyse zeigt eine hohe Profitabilität mit einer EBIT-Marge von 31.1 % und einem Umsatzwachstum von 9.6 %. Die Bilanz ist stabil, was durch eine Eigenkapitalquote von 41.6 % und eine Nettoverschuldung von 1 x untermauert wird.",
-  "news_view": "Die Nachrichtenlage ist gemischt mit einem Sentiment-Score von 0.0. Während Fortschritte in der Medikamentenentwicklung und positive Verkaufsprognosen kommuniziert werden, gibt es auch Bedenken hinsichtlich Sicherheitsproblemen und gescheiterter klinischer Studien.",
-  "conflicts": "Die Fundamentaldaten sprechen für eine starke finanzielle Performance, während die Nachrichtenlage gemischte Signale sendet. Diese Diskrepanz führt zu einer vorsichtigen Haltung und einem Rating von 'Halten'.",
+  "rating": "Kaufen",
+  "conviction": "hoch",
+  "summary": "Novartis zeigt eine starke finanzielle Performance mit hoher Profitabilität und solidem Wachstum. Trotz gemischter Nachrichtenlage über regulatorische Herausforderungen und Marktrisiken überwiegen die positiven Fundamentaldaten. Die moderate Bewertung und die attraktive Dividendenrendite machen das Unternehmen zu einer interessanten Investitionsmöglichkeit.",
+  "fundamental_view": "Die Fundamentalanalyse zeigt eine hohe Profitabilität mit einer EBIT-Marge von 32.4 % und einem Umsatzwachstum von 8.4 %. Die Bilanz ist stabil, mit einer Eigenkapitalquote von 41.6 % und einer Nettoverschuldung von 1 x im Verhältnis zum EBITDA, was auf eine gesunde Finanzstruktur hinweist.",
+  "news_view": "Die Nachrichtenlage ist gemischt, mit einem Sentiment-Score von 0.15. Positive Aspekte wie die Nutzung von KI in der Arzneimittelentwicklung und optimistische Umsatzprognosen stehen negativen Rückmeldungen zu bestimmten Therapien und regulatorischen Herausforderungen gegenüber.",
+  "conflicts": "Die Fundamentaldaten sind stark und sprechen für eine Kaufempfehlung, während die Nachrichtenlage gemischte Signale sendet. Die positiven Fundamentaldaten überwiegen jedoch die negativen Nachrichten, was die Kaufempfehlung stützt.",
   "risks": [
    "Mögliche regulatorische Herausforderungen im Pharmasektor",
    "Abhängigkeit von bestimmten Produktlinien",
-   "Sicherheitsbedenken bei neuen Medikamenten",
-   "Gescheiterte klinische Studien"
+   "Marktherausforderungen und negative Rückmeldungen zu Therapien",
+   "Wettbewerbsdruck durch andere Unternehmen im Sektor"
   ]
  },
  "errors": []

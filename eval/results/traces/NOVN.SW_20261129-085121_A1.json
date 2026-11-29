@@ -1,0 +1,58 @@
+{
+ "ticker": "NOVN.SW",
+ "started_at": "2026-11-29T08:51:17",
+ "duration_s": 3.571,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 3.571,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 1116,
+   "tokens_out": 346,
+   "latency_s": 3.57
+  },
+  {
+   "t_s": 3.571,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 3.571,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 3.571,
+   "llm_calls": 1,
+   "cost_chf": 0.0003
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 1116,
+  "output_tokens": 346,
+  "cost_chf": 0.0003
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Novartis zeigt solide Fundamentaldaten mit stabilen Umsätzen und einer starken Marktstellung im Gesundheitssektor. Die Nachrichtenlage ist gemischt, mit positiven Entwicklungen in der Pipeline, jedoch auch Herausforderungen durch Patentabläufe und regulatorische Unsicherheiten. Insgesamt bleibt das Unternehmen gut positioniert, jedoch sind die Wachstumsaussichten begrenzt.",
+  "fundamental_view": "Die Umsatzsteigerung von 8.4% im Vergleich zum Vorjahr und eine operative Marge von 32.3% zeigen die Effizienz des Unternehmens. Die Verschuldung ist moderat, mit einer Verschuldungsquote von 0.73, was auf eine gesunde Bilanz hinweist.",
+  "news_view": "Die letzten Nachrichten deuten auf eine gemischte Stimmung hin, mit positiven Entwicklungen in der Pipeline und einem Fokus auf KI zur Verbesserung der Arzneimittelentwicklung. Gleichzeitig gibt es Bedenken hinsichtlich der Auswirkungen von Patentabläufen und regulatorischen Herausforderungen, die das Wachstum beeinträchtigen könnten.",
+  "conflicts": "Die Fundamentaldaten zeigen ein solides Wachstum und eine starke Bilanz, während die Nachrichtenlage gemischte Signale sendet, insbesondere in Bezug auf zukünftige Umsatzprognosen und regulatorische Risiken. Diese Diskrepanz könnte die Marktstimmung beeinflussen.",
+  "risks": [
+   "Patentabläufe könnten zu Umsatzrückgängen führen.",
+   "Regulatorische Unsicherheiten in den USA und China.",
+   "Wettbewerb durch neue Medikamente und Technologien.",
+   "Abhängigkeit von der erfolgreichen Entwicklung neuer Produkte."
+  ]
+ }
+}

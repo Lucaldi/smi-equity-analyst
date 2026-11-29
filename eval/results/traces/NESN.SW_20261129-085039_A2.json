@@ -1,0 +1,58 @@
+{
+ "ticker": "NESN.SW",
+ "started_at": "2026-11-29T08:50:36",
+ "duration_s": 3.453,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 3.452,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 1018,
+   "tokens_out": 292,
+   "latency_s": 3.45
+  },
+  {
+   "t_s": 3.452,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 3.452,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 3.452,
+   "llm_calls": 1,
+   "cost_chf": 0.00026
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 1018,
+  "output_tokens": 292,
+  "cost_chf": 0.00026
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "Nestlé zeigt eine solide finanzielle Basis, jedoch gibt es Herausforderungen im operativen Geschäft und regulatorische Risiken. Die jüngsten Nachrichten deuten auf eine strategische Neuausrichtung hin, die sowohl Chancen als auch Unsicherheiten birgt.",
+  "fundamental_view": "Die Umsatzentwicklung zeigt einen leichten Rückgang im Vergleich zum Vorjahr, während die Margen stabil bleiben. Die Verschuldung ist moderat, mit einem Verschuldungsgrad von 1,76, was auf eine gesunde Bilanz hinweist.",
+  "news_view": "Die Nachrichtenlage ist gemischt, mit positiven Entwicklungen in der Technologieintegration und Herausforderungen durch regulatorische Maßnahmen in Indien. Die Schliessung von Produktionsstätten könnte kurzfristig die Effizienz beeinträchtigen.",
+  "conflicts": "Die Fundamentaldaten zeigen eine stabile finanzielle Lage, während die Nachrichten über regulatorische Probleme und strategische Anpassungen Unsicherheiten schaffen. Diese Widersprüche sollten bei der Bewertung des Unternehmens berücksichtigt werden.",
+  "risks": [
+   "Regulatorische Risiken in Indien und anderen Märkten",
+   "Marktunsicherheiten durch Inflation und verändertes Konsumverhalten",
+   "Abhängigkeit von Rohstoffpreisen und Lieferkettenproblemen",
+   "Mögliche negative Auswirkungen durch Standortschliessungen"
+  ]
+ }
+}

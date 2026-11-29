@@ -1,20 +1,20 @@
 {
  "ticker": "ABBN.SW",
- "started_at": "2026-11-28T10:37:49",
- "duration_s": 12.156,
+ "started_at": "2026-11-29T08:54:01",
+ "duration_s": 11.411,
  "events": [
   {
-   "t_s": 0.003,
+   "t_s": 0.012,
    "node": "fundamental",
    "kind": "start"
   },
   {
-   "t_s": 0.006,
+   "t_s": 0.027,
    "node": "news",
    "kind": "start"
   },
   {
-   "t_s": 1.24,
+   "t_s": 0.786,
    "node": "fundamental",
    "kind": "tool",
    "tool": "collect_kennzahlen",
@@ -23,14 +23,14 @@
    ],
    "result": {
     "fiscal_year": 2025,
-    "aus_report": 0,
-    "aus_yfinance": 23,
-    "validierung_ok": null
+    "aus_report": 15,
+    "aus_yfinance": 8,
+    "validierung_ok": "11/12"
    },
-   "duration_s": 1.236
+   "duration_s": 0.774
   },
   {
-   "t_s": 1.24,
+   "t_s": 0.787,
    "node": "fundamental",
    "kind": "tool",
    "tool": "compute_multiples",
@@ -44,7 +44,7 @@
      "total_liabilities": 28239000000.0,
      "total_equity": 16087000000.0,
      "cash": 4640000000.0,
-     "total_debt": 9090000000.0,
+     "total_debt": 8304000000.0,
      "operating_cash_flow": 5469000000.0,
      "capex": 1001000000.0,
      "depreciation_amortization": 813000000.0,
@@ -53,8 +53,8 @@
      "fiscal_year": 2025,
      "currency": "USD",
      "price": 78.66459110736847,
-     "shares_outstanding": 1804437894.0,
-     "market_cap": 141945360437.70898,
+     "shares_outstanding": 1803871294.0,
+     "market_cap": 141900788194.90234,
      "dividend_per_share": 1.12480553150177,
      "sector": "Industrials",
      "market_currency": "CHF",
@@ -69,7 +69,7 @@
    "duration_s": 0.0
   },
   {
-   "t_s": 1.24,
+   "t_s": 0.787,
    "node": "fundamental",
    "kind": "tool",
    "tool": "score_dimensions",
@@ -81,27 +81,60 @@
      "ebitda": 6860000000.0,
      "roe": 0.29427488033816124,
      "equity_ratio": 0.3584048122980951,
-     "debt_to_equity": 0.5650525268850625,
-     "net_debt": 4450000000.0,
-     "net_debt_to_ebitda": 0.6486880466472303,
+     "debt_to_equity": 0.5161931994778393,
+     "net_debt": 3664000000.0,
+     "net_debt_to_ebitda": 0.5341107871720117,
      "free_cash_flow": 4468000000.0,
      "fcf_margin": 0.13449729078868153,
-     "market_cap": 141945360437.70898,
-     "enterprise_value": 146395360437.70898,
+     "market_cap": 141900788194.90234,
+     "enterprise_value": 145564788194.90234,
      "pe": 30.372428998983967,
-     "ev_ebitda": 21.34043155068644,
-     "ev_sales": 4.406844083013516,
-     "pb": 8.82360666610984,
-     "fcf_yield": 0.03147690059204667,
+     "ev_ebitda": 21.219356879723374,
+     "ev_sales": 4.381841908335411,
+     "pb": 8.820835966612938,
+     "fcf_yield": 0.03148678775387175,
      "dividend_yield": 0.014298752662001826,
      "payout_ratio": 0.4028305872412336
     }
    ],
-   "result": "{\"profitability\": 8.6, \"growth\": 9.1, \"balance_sheet\": 7.4, \"valuation\": 2.6, \"overall\": 6.9}",
+   "result": "{\"profitability\": 8.6, \"growth\": 9.1, \"balance_sheet\": 7.6, \"valuation\": 2.6, \"overall\": 7.0}",
    "duration_s": 0.0
   },
   {
-   "t_s": 2.384,
+   "t_s": 4.71,
+   "node": "fundamental",
+   "kind": "llm",
+   "purpose": "Interpretation Kennzahlen",
+   "model": "gpt-4o-mini",
+   "tokens_in": 619,
+   "tokens_out": 357,
+   "latency_s": 3.92
+  },
+  {
+   "t_s": 4.71,
+   "node": "fundamental",
+   "kind": "result",
+   "summary": {
+    "scores": {
+     "profitability": 8.6,
+     "growth": 9.1,
+     "balance_sheet": 7.6,
+     "valuation": 2.6,
+     "overall": 7.0
+    },
+    "summary": "ABB präsentiert sich als profitables Unternehmen mit starkem Wachstum und solider Bilanz. Die hohe Bewertung könnte jedoch ein Risiko für Investoren darstellen, die auf eine attraktive Einstiegsmöglichkeit warten. Insgesamt bleibt ABB ein interessanter Kandidat im Bereich der Schweizer Blue Chips."
+   }
+  },
+  {
+   "t_s": 4.71,
+   "node": "fundamental",
+   "kind": "end",
+   "duration_s": 4.698,
+   "llm_calls": 1,
+   "cost_chf": 0.00025
+  },
+  {
+   "t_s": 5.193,
    "node": "news",
    "kind": "tool",
    "tool": "fetch_news",
@@ -112,17 +145,17 @@
     20
    ],
    "result": {
-    "anzahl": 12,
+    "anzahl": 13,
     "quellen": {
      "The Wall Street Journal": 2,
-     "Investing.com": 2,
-     "CNBC": 2
+     "Reuters": 2,
+     "Investing.com": 2
     }
    },
-   "duration_s": 2.378
+   "duration_s": 5.166
   },
   {
-   "t_s": 2.393,
+   "t_s": 5.223,
    "node": "news",
    "kind": "tool",
    "tool": "classify_sentiment",
@@ -139,104 +172,72 @@
      "ABB Shares Slide After AI Concerns Eclipse Results",
      "ABB: Q3 Earnings Snapshot",
      "ABB: Where there is electricity, there will be data centre build out",
+     "AI worries weigh on ABB shares despite record orders",
      "Direct current tech is the future of data center power: ABB Electrification"
     ]
    ],
    "result": {
     "positive": 2,
     "neutral": 7,
-    "negative": 3
+    "negative": 4
    },
-   "duration_s": 0.009
+   "duration_s": 0.03
   },
   {
-   "t_s": 4.865,
+   "t_s": 7.308,
    "node": "news",
    "kind": "llm",
    "purpose": "Themen und Begründung",
    "model": "gpt-4o-mini",
-   "tokens_in": 484,
-   "tokens_out": 140,
-   "latency_s": 2.47
+   "tokens_in": 507,
+   "tokens_out": 139,
+   "latency_s": 2.09
   },
   {
-   "t_s": 4.865,
+   "t_s": 7.308,
    "node": "news",
    "kind": "result",
    "summary": {
-    "score": -0.083,
+    "score": -0.154,
     "counts": {
      "positive": 2,
      "neutral": 7,
-     "negative": 3
+     "negative": 4
     },
     "themes": [
      "Übernahme von Ziehl-Abegg",
-     "Robotics-Unit und SoftBank",
+     "Robotics Einheit und SoftBank",
      "Joint Venture mit Mitsubishi",
-     "US-Aufträge steigen",
-     "Aktienkurs und AI-Bedenken"
+     "US Aufträge steigen",
+     "AI Bedenken und Aktienkurs"
     ]
    }
   },
   {
-   "t_s": 4.865,
+   "t_s": 7.308,
    "node": "news",
    "kind": "end",
-   "duration_s": 4.859,
-   "llm_calls": 1,
-   "cost_chf": 0.00013
-  },
-  {
-   "t_s": 6.444,
-   "node": "fundamental",
-   "kind": "llm",
-   "purpose": "Interpretation Kennzahlen",
-   "model": "gpt-4o-mini",
-   "tokens_in": 619,
-   "tokens_out": 351,
-   "latency_s": 5.2
-  },
-  {
-   "t_s": 6.444,
-   "node": "fundamental",
-   "kind": "result",
-   "summary": {
-    "scores": {
-     "profitability": 8.6,
-     "growth": 9.1,
-     "balance_sheet": 7.4,
-     "valuation": 2.6,
-     "overall": 6.9
-    },
-    "summary": "ABB präsentiert sich als profitables Unternehmen mit starkem Wachstum und solider Bilanz. Die hohe Bewertung könnte jedoch ein Risiko darstellen, insbesondere in einem volatilen Marktumfeld. Investoren sollten die Marktbedingungen und die Bewertung im Auge behalten."
-   }
-  },
-  {
-   "t_s": 6.444,
-   "node": "fundamental",
-   "kind": "end",
-   "duration_s": 6.441,
+   "duration_s": 7.281,
    "llm_calls": 2,
    "cost_chf": 0.00037
   },
   {
-   "t_s": 6.445,
+   "t_s": 7.309,
    "node": "supervisor",
    "kind": "start"
   },
   {
-   "t_s": 12.153,
+   "t_s": 11.39,
    "node": "supervisor",
    "kind": "llm",
    "purpose": "Memo",
    "model": "gpt-4o-mini",
-   "tokens_in": 1244,
-   "tokens_out": 319,
-   "latency_s": 5.71
+   "tokens_in": 1251,
+   "tokens_out": 302,
+   "latency_s": 4.08
   },
   {
-   "t_s": 12.153,
+   "t_s": 11.39,
    "node": "supervisor",
    "kind": "result",
    "summary": {
@@ -245,32 +246,32 @@
    }
   },
   {
-   "t_s": 12.154,
+   "t_s": 11.39,
    "node": "supervisor",
    "kind": "end",
-   "duration_s": 5.709,
+   "duration_s": 4.081,
    "llm_calls": 1,
    "cost_chf": 0.0003
   }
  ],
  "usage": {
   "calls": 3,
-  "input_tokens": 2347,
-  "output_tokens": 810,
+  "input_tokens": 2377,
+  "output_tokens": 798,
   "cost_chf": 0.00067
  },
  "memo": {
   "rating": "Halten",
   "conviction": "mittel",
-  "summary": "ABB zeigt eine solide Fundamentalanalyse mit einem Gesamtscore von 6.9, was auf eine positive Geschäftsentwicklung hinweist. Die Nachrichtenlage ist jedoch gemischt, mit einem negativen Sentiment-Score von -0.083, was die Unsicherheit über die zukünftige Entwicklung widerspiegelt. Daher empfehlen wir, die Position zu halten und die Marktbedingungen genau zu beobachten.",
-  "fundamental_view": "Die Fundamentalanalyse zeigt eine hohe Profitabilität und starkes Umsatzwachstum, unterstützt durch eine solide Bilanz. Die Bewertung ist jedoch relativ hoch, was potenzielle Risiken birgt.",
-  "news_view": "Die Nachrichtenlage ist durch eine geplante Übernahme und steigende Aufträge in den USA geprägt, jedoch gibt es auch Bedenken bezüglich regulatorischer Hürden und der Auswirkungen von AI auf die Ergebnisse. Der negative Sentiment-Score deutet auf Unsicherheiten hin.",
-  "conflicts": "Die Fundamentaldaten sind insgesamt positiv, während die Nachrichtenlage gemischte Signale sendet. Die hohe Bewertung könnte in einem unsicheren Marktumfeld zu Rückschlägen führen, was die Entscheidung beeinflusst.",
+  "summary": "ABB zeigt eine solide Fundamentalanalyse mit einem Gesamtscore von 7.0, was auf eine positive Geschäftsentwicklung hinweist. Die Nachrichtenlage ist jedoch gemischt, mit positiven Aspekten wie der Übernahme von Ziehl-Abegg, aber auch negativen Faktoren wie Unsicherheiten in der Robotics Einheit. Daher empfehlen wir, die Aktie zu halten und die Entwicklungen genau zu beobachten.",
+  "fundamental_view": "ABB weist eine hohe Profitabilität und ein starkes Umsatzwachstum auf, was durch eine solide Bilanz unterstützt wird. Die hohe Bewertung könnte jedoch potenzielle Investoren vorsichtig stimmen.",
+  "news_view": "Die Nachrichtenlage ist durch eine bedeutende Übernahme und steigende Aufträge in den USA positiv, jedoch gibt es auch Bedenken bezüglich der Robotics Einheit und AI, die den Aktienkurs belasten. Dies führt zu einer gemischten Einschätzung.",
+  "conflicts": "Die Fundamentaldaten zeigen eine starke Performance, während die Nachrichtenlage Unsicherheiten und negative Aspekte aufweist. Diese Divergenz führt zu einer neutralen Bewertung.",
   "risks": [
-   "Hohe Bewertung könnte potenzielle Rückschläge verursachen",
+   "Hohe Bewertung mit einem KGV von 30.4 x",
    "Abhängigkeit von globalen Marktbedingungen",
-   "Regulatorische Hürden bei Übernahmen",
-   "Bedenken bezüglich der Auswirkungen von AI auf die Ergebnisse"
+   "Unsicherheiten bezüglich der Robotics Einheit",
+   "AI-Bedenken, die den Aktienkurs belasten"
   ]
  },
  "errors": []

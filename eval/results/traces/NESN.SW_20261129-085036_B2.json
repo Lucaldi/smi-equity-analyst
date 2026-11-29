@@ -1,20 +1,20 @@
 {
  "ticker": "NESN.SW",
- "started_at": "2026-11-28T10:34:34",
- "duration_s": 19.549,
+ "started_at": "2026-11-29T08:50:27",
+ "duration_s": 8.924,
  "events": [
   {
-   "t_s": 0.008,
+   "t_s": 0.012,
    "node": "fundamental",
    "kind": "start"
   },
   {
-   "t_s": 0.011,
+   "t_s": 0.041,
    "node": "news",
    "kind": "start"
   },
   {
-   "t_s": 1.253,
+   "t_s": 0.668,
    "node": "fundamental",
    "kind": "tool",
    "tool": "collect_kennzahlen",
@@ -27,10 +27,10 @@
     "aus_yfinance": 7,
     "validierung_ok": "11/13"
    },
-   "duration_s": 1.245
+   "duration_s": 0.656
   },
   {
-   "t_s": 1.253,
+   "t_s": 0.668,
    "node": "fundamental",
    "kind": "tool",
    "tool": "compute_multiples",
@@ -69,7 +69,7 @@
    "duration_s": 0.0
   },
   {
-   "t_s": 1.253,
+   "t_s": 0.668,
    "node": "fundamental",
    "kind": "tool",
    "tool": "score_dimensions",
@@ -101,7 +101,7 @@
    "duration_s": 0.0
   },
   {
-   "t_s": 6.326,
+   "t_s": 2.471,
    "node": "news",
    "kind": "tool",
    "tool": "fetch_news",
@@ -114,15 +114,15 @@
    "result": {
     "anzahl": 20,
     "quellen": {
-     "The Wall Street Journal": 5,
-     "Just Drinks": 3,
-     "Food Dive": 3
+     "Just Food": 5,
+     "The Wall Street Journal": 4,
+     "Just Drinks": 3
     }
    },
-   "duration_s": 6.315
+   "duration_s": 2.43
   },
   {
-   "t_s": 6.336,
+   "t_s": 2.505,
    "node": "news",
    "kind": "tool",
    "tool": "classify_sentiment",
@@ -132,43 +132,43 @@
      "Nestlé to boost Mexican coffee purchases amid grower protests",
      "Nestle Eyes Wearable Tech to Match Consumers With Nutrition Products",
      "Nestlé turns to AI and robotics to stoke growth",
-     "Exclusive | Nestle Looks to Rework Recipes as Ultraprocessed Food Backlash Continues",
      "Nestle Eyes Autonomous Factory Lines and Looks to Google, Microsoft as Partners",
      "Exclusive | Nestle Teams Up With Microsoft, Boston Dynamics on AI in Factories and Products",
      "Nestlé sells UK meal-kit firm SimplyCook",
+     "Nestlé sells UK meal-hit firm SimplyCook",
      "Danone joins Nestlé, Coca-Cola in revising recycling labels after EU greenwashing probe",
      "Nestlé turnaround taking shape a year after new CEO",
      "Danone joins Coca-Cola, Nestlé in agreeing to tweak recycling claims",
      "India regulator pulls up Nestlé, Abbott over infant-formula violations",
      "Nestle Sales Boosted By Hot Pockets and Frozen Pizza in U.S.",
      "Nestle Q3 sales growth picks up on volumes, 2026 guidance maintained",
-     "Earnings call transcript: Nestlé posts stronger Q3 2026 growth, shares steady",
-     "Why is Nestlé stock climbing today?",
      "Nestlé CEO says cash-strapped U.S. shoppers make for tough market",
+     "Consumers are 'stretched at the end of the month': Nestlé CEO on the U.S.",
      "Nestlé to close Ohio factory by end of 2027",
      "Nestlé to close US foodservice factory",
-     "Nestle's Pet Food Results, Volumes in Focus for Q3 -- Earnings Preview"
+     "India regulator accuses Nestlé, Unilever of misleading health claims",
+     "Nestle, Unilever face regulatory action in India over misleading health claims"
     ]
    ],
    "result": {
-    "negative": 5,
-    "neutral": 9,
-    "positive": 6
+    "negative": 7,
+    "neutral": 8,
+    "positive": 5
    },
-   "duration_s": 0.01
+   "duration_s": 0.035
   },
   {
-   "t_s": 9.071,
+   "t_s": 4.639,
    "node": "fundamental",
    "kind": "llm",
    "purpose": "Interpretation Kennzahlen",
    "model": "gpt-4o-mini",
    "tokens_in": 618,
-   "tokens_out": 373,
-   "latency_s": 7.82
+   "tokens_out": 362,
+   "latency_s": 3.97
   },
   {
-   "t_s": 9.071,
+   "t_s": 4.639,
    "node": "fundamental",
    "kind": "result",
    "summary": {
@@ -179,72 +179,72 @@
      "valuation": 4.8,
      "overall": 4.3
     },
-    "summary": "Nestlé zeigt eine solide Profitabilität, jedoch ist das Umsatzwachstum negativ, was auf mögliche Herausforderungen hinweist. Die hohe Nettoverschuldung und die Bewertung könnten ebenfalls Risiken darstellen. Insgesamt bleibt das Unternehmen aufgrund seiner starken Cashflow-Generierung und Eigenkapitalrendite attraktiv, jedoch sind Wachstumsimpulse erforderlich."
+    "summary": "Nestlé zeigt eine solide Profitabilität, jedoch ist das Umsatzwachstum negativ, was auf mögliche Marktprobleme hinweist. Die Bilanz ist moderat stabil, jedoch könnte die hohe Verschuldung ein Risiko darstellen. Die Bewertung des Unternehmens erscheint hoch, was Investoren vorsichtig stimmen könnte."
    }
   },
   {
-   "t_s": 9.071,
+   "t_s": 4.639,
    "node": "fundamental",
    "kind": "end",
-   "duration_s": 9.063,
+   "duration_s": 4.626,
    "llm_calls": 1,
    "cost_chf": 0.00025
   },
   {
-   "t_s": 9.536,
+   "t_s": 5.033,
    "node": "news",
    "kind": "llm",
    "purpose": "Themen und Begründung",
    "model": "gpt-4o-mini",
-   "tokens_in": 734,
-   "tokens_out": 124,
-   "latency_s": 3.2
+   "tokens_in": 726,
+   "tokens_out": 130,
+   "latency_s": 2.53
   },
   {
-   "t_s": 9.536,
+   "t_s": 5.033,
    "node": "news",
    "kind": "result",
    "summary": {
-    "score": 0.05,
+    "score": -0.1,
     "counts": {
-     "positive": 6,
-     "neutral": 9,
-     "negative": 5
+     "positive": 5,
+     "neutral": 8,
+     "negative": 7
     },
     "themes": [
-     "Entlassungen in Frankreich",
-     "Kaffeeeinkäufe in Mexiko",
-     "Technologische Innovationen",
-     "Umsatzwachstum und Herausforderungen",
-     "Recycling und Nachhaltigkeit"
+     "Nestlé und KI-Partnerschaften",
+     "Schliessungen und Entlassungen",
+     "Verkauf von Tochtergesellschaften",
+     "Regulatorische Herausforderungen",
+     "Umsatzwachstum und Marktbedingungen"
     ]
    }
   },
   {
-   "t_s": 9.536,
+   "t_s": 5.033,
    "node": "news",
    "kind": "end",
-   "duration_s": 9.525,
+   "duration_s": 4.992,
    "llm_calls": 2,
    "cost_chf": 0.0004
   },
   {
-   "t_s": 9.536,
+   "t_s": 5.034,
    "node": "supervisor",
    "kind": "start"
   },
   {
-   "t_s": 19.546,
+   "t_s": 8.915,
    "node": "supervisor",
    "kind": "llm",
    "purpose": "Memo",
    "model": "gpt-4o-mini",
-   "tokens_in": 1256,
-   "tokens_out": 337,
-   "latency_s": 10.01
+   "tokens_in": 1252,
+   "tokens_out": 333,
+   "latency_s": 3.88
   },
   {
-   "t_s": 19.547,
+   "t_s": 8.915,
    "node": "supervisor",
    "kind": "result",
    "summary": {
@@ -253,32 +253,32 @@
    }
   },
   {
-   "t_s": 19.547,
+   "t_s": 8.915,
    "node": "supervisor",
    "kind": "end",
-   "duration_s": 10.01,
+   "duration_s": 3.881,
    "llm_calls": 1,
    "cost_chf": 0.00031
   }
  ],
  "usage": {
   "calls": 3,
-  "input_tokens": 2608,
-  "output_tokens": 834,
+  "input_tokens": 2596,
+  "output_tokens": 825,
   "cost_chf": 0.00071
  },
  "memo": {
   "rating": "Halten",
   "conviction": "mittel",
-  "summary": "Nestlé zeigt eine solide Profitabilität, jedoch ist das Umsatzwachstum negativ, was auf mögliche Herausforderungen hinweist. Die Nachrichtenlage ist gemischt, mit positiven Aspekten wie technologischen Innovationen, aber auch negativen Entwicklungen wie Entlassungen. Insgesamt bleibt das Unternehmen stabil, jedoch sind Wachstumsimpulse erforderlich, um das Potenzial auszuschöpfen.",
-  "fundamental_view": "Die Fundamentalanalyse zeigt eine starke Profitabilität mit einer EBIT-Marge von 13.7 % und einer Eigenkapitalrendite von 27.5 %. Allerdings ist das Umsatzwachstum mit -2 % rückläufig, und die hohe Nettoverschuldung im Verhältnis zum EBITDA stellt ein Risiko dar.",
-  "news_view": "Die Nachrichtenlage ist gemischt mit einem Sentiment-Score von 0.05. Positive Entwicklungen in technologischen Innovationen stehen negativen Meldungen über Entlassungen und regulatorische Herausforderungen gegenüber, was die Unsicherheit erhöht.",
-  "conflicts": "Die Fundamentaldaten zeigen eine negative Wachstumsentwicklung, während die Nachrichtenlage positive Aspekte hervorhebt. Diese gemischte Situation führt zu einer neutralen Bewertung, da die positiven Nachrichten nicht ausreichen, um die fundamentalen Herausforderungen zu kompensieren.",
+  "summary": "Nestlé zeigt eine solide Profitabilität, jedoch ist das Umsatzwachstum negativ, was auf mögliche Marktprobleme hinweist. Die Nachrichtenlage ist gemischt, mit positiven Entwicklungen im Technologiebereich, aber auch Herausforderungen durch Schliessungen und regulatorische Probleme. Insgesamt bleibt die Bewertung hoch, was eine vorsichtige Haltung rechtfertigt.",
+  "fundamental_view": "Die Fundamentalanalyse zeigt eine starke Profitabilität mit einer EBIT-Marge von 13.7 % und einer Eigenkapitalrendite von 27.5 %. Allerdings ist das Umsatzwachstum mit -2 % rückläufig, und die hohe Nettoverschuldung im Verhältnis zum EBITDA könnte ein Risiko darstellen.",
+  "news_view": "Die Nachrichtenlage ist durch einen negativen Sentiment-Score von -0.1 geprägt, was auf eine überwiegende Anzahl negativer Berichte hinweist. Während positive Entwicklungen im Bereich KI und Technologie vorhanden sind, gibt es auch ernsthafte Herausforderungen durch Schliessungen und regulatorische Probleme.",
+  "conflicts": "Die Fundamentalanalyse zeigt eine solide Profitabilität, während die Nachrichtenlage durch negative Aspekte wie Schliessungen und regulatorische Herausforderungen belastet ist. Diese Widersprüche führen zu einer vorsichtigen Haltung.",
   "risks": [
    "Rückläufiges Umsatzwachstum von -2 %",
    "Hohe Nettoverschuldung im Verhältnis zum EBITDA",
-   "Entlassungen und regulatorische Herausforderungen",
-   "Marktunsicherheiten und Wettbewerbsdruck"
+   "Regulatorische Herausforderungen in Indien",
+   "Schliessungen von Fabriken und Entlassungen"
   ]
  },
  "errors": []

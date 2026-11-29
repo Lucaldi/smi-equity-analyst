@@ -120,3 +120,15 @@ Ein Eintrag pro Schritt. Grundlage für die Kapitel «Lösungsansatz» und «Ref
   ohne gesperrte Mittel (Nestlé). Keine Parse-Fehler gefunden.
 - **Probleme:** Definitionen bewusst nicht an yfinance angepasst, um das Ziel nicht künstlich
   zu erreichen; das 2-%-Kriterium misst damit teilweise Definitionsunterschiede.
+
+## Schritt 7 – Evaluation mit PDF-Daten wiederholt (29.11.2026)
+- **Ziel:** Resultate H3–H5 auf den aktuellen Stand bringen (Novartis, ABB und Richemont nutzen
+  neu Kennzahlen aus dem Geschäftsbericht statt aus yfinance)
+- **Entscheid:** gleicher Aufbau wie Schritt 5 (5 Titel × 3 Läufe, Judge gpt-4o); alte Traces
+  entfernt, damit Traces, Memos und Zusammenfassung zum selben Lauf gehören.
+- **Ergebnis:** Faktentreue A 93 % (38/41), B 100 % (70/70) → H3 erfüllt. Konsistenz A 100 %,
+  B 80 % → H4 knapp erfüllt (Novartis bei B: 2× Kaufen, 1× Halten; Overall-Score 8.3).
+  Judge A 4.00, B 3.91. Laufzeit Ø A 14.8 s, B 15.2 s, Kosten Ø B 0.0007 CHF → H5 erfüllt.
+- **Probleme:** Erstmals ein Kaufen-Rating (Novartis); die Schwankung zeigt, dass das Rating an
+  der Schwelle vom LLM abhängt. Die Fehler von A sind seltener als im ersten Lauf, aber weiterhin
+  selbst gerechnete Werte (z. B. Wachstum 8.5 % bei ABB).

@@ -2,9 +2,9 @@
   "variants": {
     "A": {
       "analyses": 15,
-      "faithfulness": 0.8333333333333334,
-      "numbers": 54,
-      "supported": 45,
+      "faithfulness": 0.926829268292683,
+      "numbers": 41,
+      "supported": 38,
       "consistency": 1.0,
       "ratings": {
         "NESN.SW": {
@@ -23,29 +23,30 @@
           "Halten": 3
         }
       },
-      "duration_mean_s": 8.621333333333332,
-      "duration_max_s": 13.41,
-      "cost_mean_chf": 0.000272,
-      "cost_max_chf": 0.00033,
-      "tokens_mean": 1264,
+      "duration_mean_s": 14.799333333333333,
+      "duration_max_s": 22.14,
+      "cost_mean_chf": 0.00026066666666666664,
+      "cost_max_chf": 0.00031,
+      "tokens_mean": 1199.8,
       "llm_calls_mean": 1,
-      "judge_mean": 3.977777777777778,
+      "judge_mean": 4.0,
       "judge_completeness": 4,
       "judge_reasoning": 4,
-      "judge_structure": 3.933333333333333
+      "judge_structure": 4
     },
     "B": {
       "analyses": 15,
       "faithfulness": 1.0,
-      "numbers": 68,
-      "supported": 68,
-      "consistency": 1.0,
+      "numbers": 70,
+      "supported": 70,
+      "consistency": 0.8,
       "ratings": {
         "NESN.SW": {
           "Halten": 3
         },
         "NOVN.SW": {
-          "Halten": 3
+          "Kaufen": 2,
+          "Halten": 1
         },
         "UBSG.SW": {
           "Halten": 3
@@ -57,24 +58,27 @@
           "Halten": 3
         }
       },
-      "duration_mean_s": 13.580666666666668,
-      "duration_max_s": 19.55,
-      "cost_mean_chf": 0.000682,
-      "cost_max_chf": 0.00073,
-      "tokens_mean": 3268.133333333333,
-      "llm_calls_mean": 3,
-      "judge_mean": 3.822222222222222,
-      "judge_completeness": 4,
-      "judge_reasoning": 4,
+      "duration_mean_s": 15.164666666666667,
+      "duration_max_s": 21.33,
+      "cost_mean_chf": 0.0007026666666666667,
+      "cost_max_chf": 0.00083,
+      "tokens_mean": 3383,
+      "llm_calls_mean": 3.8666666666666667,
+      "judge_mean": 3.911111111111111,
+      "judge_completeness": 4.133333333333334,
+      "judge_reasoning": 4.133333333333334,
       "judge_structure": 3.466666666666667
     }
   },
   "H1": {
     "tickers": [
-      "NESN.SW"
+      "NESN.SW",
+      "NOVN.SW",
+      "ABBN.SW",
+      "CFR.SW"
     ],
-    "checked": 13,
-    "ok": 11,
-    "share": 0.8461538461538461
+    "checked": 49,
+    "ok": 41,
+    "share": 0.8367346938775511
   }
 }

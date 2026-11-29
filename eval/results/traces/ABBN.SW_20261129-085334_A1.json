@@ -1,0 +1,58 @@
+{
+ "ticker": "ABBN.SW",
+ "started_at": "2026-11-29T08:53:29",
+ "duration_s": 4.705,
+ "events": [
+  {
+   "t_s": 0.0,
+   "node": "single",
+   "kind": "start"
+  },
+  {
+   "t_s": 4.703,
+   "node": "single",
+   "kind": "llm",
+   "purpose": "Memo (Single-Agent)",
+   "model": "gpt-4o-mini",
+   "tokens_in": 861,
+   "tokens_out": 343,
+   "latency_s": 4.7
+  },
+  {
+   "t_s": 4.703,
+   "node": "single",
+   "kind": "result",
+   "summary": {
+    "rating": "Halten"
+   }
+  },
+  {
+   "t_s": 4.703,
+   "node": "single",
+   "kind": "end",
+   "duration_s": 4.703,
+   "llm_calls": 1,
+   "cost_chf": 0.00027
+  }
+ ],
+ "usage": {
+  "calls": 1,
+  "input_tokens": 861,
+  "output_tokens": 343,
+  "cost_chf": 0.00027
+ },
+ "memo": {
+  "rating": "Halten",
+  "conviction": "mittel",
+  "summary": "ABB zeigt solide Fundamentaldaten mit einem stabilen Umsatzwachstum und einer starken operativen Marge. Die Nachrichtenlage ist jedoch gemischt, insbesondere aufgrund der Unsicherheiten rund um die Übernahme durch SoftBank und die Blockade in China. Dies könnte die zukünftige Entwicklung des Unternehmens belasten.",
+  "fundamental_view": "ABB hat im letzten Jahr einen Umsatz von 33,22 Milliarden USD erzielt, was einem Wachstum von 8,5% im Vergleich zum Vorjahr entspricht. Die operative Marge liegt bei 18,2%, was auf eine effiziente Kostenstruktur hinweist. Die Verschuldung ist moderat, mit einer Verschuldungsquote von 0,52.",
+  "news_view": "Die Nachrichtenlage ist durch die Unsicherheiten rund um die Übernahme durch SoftBank und die regulatorischen Hürden in China geprägt. Zudem gab es einen Rückgang der Aktienkurse aufgrund von Bedenken hinsichtlich der KI-Integration und der Q3-Ergebnisse, die die Erwartungen nicht erfüllten.",
+  "conflicts": "Die Fundamentaldaten zeigen ein starkes Wachstum und eine gesunde Rentabilität, während die Nachrichtenlage durch Unsicherheiten und negative Marktreaktionen belastet ist. Dies könnte die zukünftige Performance von ABB beeinträchtigen.",
+  "risks": [
+   "Regulatorische Hürden bei Übernahmen",
+   "Marktunsicherheiten im Technologiesektor",
+   "Abhängigkeit von globalen Lieferketten",
+   "Wettbewerbsdruck im Bereich Robotik und Automatisierung"
+  ]
+ }
+}
