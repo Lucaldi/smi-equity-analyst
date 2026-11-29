@@ -50,7 +50,14 @@ def main() -> None:
     from graph.graph import run_analysis
     for t in selected:
         print(f"→ {t} ({tickers[t]})")
+        if args.trace:
+            print("\nLive-Ablauf:")
         result = run_analysis(t, tickers[t], trace=args.trace)
+        if args.trace and result["meta"]["trace_path"]:
+            from graph.show_trace import format_trace, load_trace
+            print("\n" + "─" * 100)
+            print(format_trace(load_trace(Path(result["meta"]["trace_path"]))))
+            print("─" * 100)
         print()
         print(result["memo_markdown"])
         meta = result["meta"]

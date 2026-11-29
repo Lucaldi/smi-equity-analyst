@@ -54,6 +54,26 @@ def compute_rating(overall: float | None, sentiment: float | None) -> str | None
     return RATINGS[level]
 
 
+def explain_rating(overall: float | None, sentiment: float | None) -> str:
+    """Begründung von compute_rating in einem Satz (für Trace und Erklärung)."""
+    if overall is None:
+        return "Kein Gesamtscore verfügbar → kein Rating"
+    if overall >= BUY_SCORE:
+        base = f"Gesamtscore {overall} ≥ {BUY_SCORE} → Kaufen"
+    elif overall <= SELL_SCORE:
+        base = f"Gesamtscore {overall} ≤ {SELL_SCORE} → Verkaufen"
+    else:
+        base = f"Gesamtscore {overall} zwischen {SELL_SCORE} und {BUY_SCORE} → Halten"
+    if sentiment is None:
+        shift = "kein Sentiment → keine Verschiebung"
+    elif abs(sentiment) >= NEWS_SHIFT:
+        direction = "besser" if sentiment > 0 else "schlechter"
+        shift = f"Sentiment {sentiment} ausserhalb ±{NEWS_SHIFT} → eine Stufe {direction}"
+    else:
+        shift = f"Sentiment {sentiment} innerhalb ±{NEWS_SHIFT} → keine Verschiebung"
+    return f"{base}; {shift}"
+
+
 def render_memo(memo: dict, state: AnalysisState) -> str:
     """Memo als Markdown (Terminal-Ausgabe und Datei)."""
     f, n = state.get("fundamental") or {}, state.get("news") or {}
@@ -101,7 +121,8 @@ def run_supervisor(state: AnalysisState) -> dict:
     with tracer.node(NODE):
         overall = ((f or {}).get("scores") or {}).get("overall")
         sentiment = (n or {}).get("sentiment_score")
-        rating = tracer.tool(NODE, "compute_rating", compute_rating, overall, sentiment)
+        rating = tracer.tool(NODE, "compute_rating", compute_rating, overall, sentiment,
+                             summarize=lambda r: {"rating": r, "begründung": explain_rating(overall, sentiment)})
         parts = [f"Unternehmen: {state.get('company')} ({state['ticker']})",
                  f"Vorgegebenes Rating: {rating or 'nicht bestimmbar (kein Gesamtscore)'}"]
         if f:

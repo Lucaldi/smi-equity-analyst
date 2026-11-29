@@ -10,7 +10,10 @@ import json
 import os
 import threading
 import time
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
+from typing import Iterator
 
 from dotenv import load_dotenv
 
@@ -56,6 +59,31 @@ class LLMResponse:
 
 
 @dataclass
+class UsageScope:
+    """Zähler für einen Ausschnitt (Agent oder Tool). Anders als die Differenz des globalen
+    METER zählt er nur Aufrufe aus dem eigenen Kontext, auch wenn Agenten parallel laufen."""
+    calls: int = 0
+    cost_chf: float = 0.0
+
+
+_SCOPES: ContextVar[tuple[UsageScope, ...]] = ContextVar("llm_usage_scopes", default=())
+
+
+@contextmanager
+def usage_scope() -> Iterator[UsageScope]:
+    """Zählt die LLM-Aufrufe innerhalb des with-Blocks (verschachtelbar).
+
+    Worker-Threads erben den Kontext nicht automatisch: dort mit contextvars.copy_context() starten.
+    """
+    scope = UsageScope()
+    token = _SCOPES.set(_SCOPES.get() + (scope,))
+    try:
+        yield scope
+    finally:
+        _SCOPES.reset(token)
+
+
+@dataclass
 class UsageMeter:
     """Summiert alle LLM-Aufrufe (thread-sicher, da Agenten parallel laufen)."""
     calls: int = 0
@@ -70,6 +98,9 @@ class UsageMeter:
             self.input_tokens += r.input_tokens
             self.output_tokens += r.output_tokens
             self.cost_chf += r.cost_chf or 0.0
+            for scope in _SCOPES.get():
+                scope.calls += 1
+                scope.cost_chf += r.cost_chf or 0.0
 
     def reset(self) -> None:
         with self._lock:

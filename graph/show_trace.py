@@ -22,6 +22,14 @@ AGENT_NAMES = {
 }
 AGENT_ORDER = list(AGENT_NAMES)
 
+# Kurze Rollenbeschreibung pro Agent (für die Übersicht, z. B. beim Erklären im Video)
+AGENT_ROLES = {
+    "fundamental": "Kennzahlen aus Geschäftsbericht/yfinance → Scores 0–10 → LLM interpretiert",
+    "news": "News der letzten 90 Tage → Sentiment pro Headline → LLM fasst Themen zusammen",
+    "supervisor": "Rating per Regel aus Scores + Sentiment → LLM schreibt das Memo",
+    "single": "Ein einzelnes LLM schreibt das Memo ohne Spezialisten (Vergleichsbasis)",
+}
+
 TOOL_NAMES = {
     "collect_kennzahlen": "Kennzahlen sammeln (Geschäftsbericht + yfinance)",
     "compute_multiples": "Kennzahlen und Multiples berechnen",
@@ -107,12 +115,17 @@ def format_agent(node: str, events: list[dict]) -> list[str]:
     failed = any(e["kind"] == "error" for e in events)
     title = AGENT_NAMES.get(node, node) + ("  [FEHLER]" if failed else "")
     lines = [f"== {title} ".ljust(40, "=") + "  " + " · ".join(head)]
+    if node in AGENT_ROLES:
+        lines.append(f"  Rolle    {AGENT_ROLES[node]}")
 
     for e in events:
         kind = e["kind"]
         if kind == "tool":
             name = TOOL_NAMES.get(e.get("tool", ""), e.get("tool", "?"))
-            lines.append(f"  Tool     {name} ({e.get('duration_s', 0):.2f} s)")
+            info = f"{e.get('duration_s', 0):.2f} s"
+            if e.get("llm_calls"):
+                info += " · " + _plural(e["llm_calls"], "LLM-Aufruf", "LLM-Aufrufe")
+            lines.append(f"  Tool     {name} ({info})")
             lines += [f"           -> {line}" for line in format_lines(e.get("result"))]
         elif kind == "llm":
             lines.append(f"  LLM      {e.get('purpose') or '?'} · {e.get('model', '?')} · "
@@ -127,6 +140,43 @@ def format_agent(node: str, events: list[dict]) -> list[str]:
     return lines
 
 
+def live_lines(event: dict) -> list[str]:
+    """Lesbare Terminal-Zeilen für ein einzelnes Ereignis (Live-Anzeige mit --trace).
+
+    Erste Zeile: Zeit, Agent, Art des Ereignisses; Folgezeilen eingerückt (z. B. Tool-Ergebnis).
+    Argumente werden nie ausgegeben; sie stehen nur im JSON des Traces.
+    """
+    kind = event["kind"]
+    details: list[str] = []
+    if kind == "start":
+        text = "▶ gestartet"
+    elif kind == "tool":
+        name = TOOL_NAMES.get(event.get("tool", ""), event.get("tool", "?"))
+        info = f"{event.get('duration_s', 0):.2f} s"
+        if event.get("llm_calls"):
+            info += ", " + _plural(event["llm_calls"], "LLM-Aufruf", "LLM-Aufrufe")
+        text = f"Tool {name} ({info})"
+        details = [f"-> {line}" for line in format_lines(event.get("result"))]
+    elif kind == "llm":
+        text = (f"LLM {event.get('purpose') or '?'} ({event.get('model', '?')}, "
+                f"{event.get('tokens_in', 0)} in / {event.get('tokens_out', 0)} out Tokens, "
+                f"{event.get('latency_s', 0):.2f} s)")
+    elif kind == "result":
+        result = format_lines(event.get("summary"))
+        text, details = f"Ergebnis {result[0]}", result[1:]
+    elif kind == "error":
+        text = f"Fehler {event.get('error', '?')}"
+    elif kind == "end":
+        text = (f"■ fertig ({event.get('duration_s', 0):.2f} s, "
+                f"{_plural(event.get('llm_calls', 0), 'LLM-Aufruf', 'LLM-Aufrufe')}, "
+                f"{event.get('cost_chf', 0):.5f} CHF)")
+    else:
+        text = kind
+    node = event.get("node", "?")
+    prefix = f"{event.get('t_s', 0):7.2f} s  {AGENT_NAMES.get(node, node):<18} "
+    return [prefix + text, *(" " * len(prefix) + "  " + line for line in details)]
+
+
 def format_trace(trace: dict, path: Path | None = None) -> str:
     events = trace.get("events", [])
     usage = trace.get("usage") or {}
@@ -138,6 +188,8 @@ def format_trace(trace: dict, path: Path | None = None) -> str:
     lines = ["Trace " + " · ".join(head)]
     if path:
         lines.append(f"Datei: {path}")
+    if {"fundamental", "news", "supervisor"} <= {e.get("node") for e in events}:
+        lines.append("Ablauf: Fundamental-Agent und News-Agent parallel → Supervisor")
     memo = trace.get("memo") or {}
     if memo.get("rating"):
         lines.append(f"Rating: {memo['rating']} · Überzeugung: {memo.get('conviction', '–')}")

@@ -15,6 +15,7 @@ import json
 import os
 import threading
 import time
+import contextvars
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import TypedDict
@@ -124,8 +125,10 @@ def _classify_llm(texts: list[str], model: str, few_shot: bool, run: int, use_ca
         cache.put(run, text, value)
         return {"text": text, **value, "cached": False}
 
+    # Kontext mitgeben, damit die Aufrufe dem laufenden Agenten zugerechnet werden (llm.usage_scope)
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        preds = list(pool.map(one, texts))
+        futures = [pool.submit(contextvars.copy_context().run, one, t) for t in texts]
+        preds = [f.result() for f in futures]
     cache.save()
     return preds
 
